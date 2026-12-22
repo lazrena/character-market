@@ -5,28 +5,24 @@
 | 산출물 ID | DOC_05 |
 | 범위 | 색, 글자, 간격, 모서리 값(토큰)과 재사용 컴포넌트 목록 |
 | 범위 밖 | 화면 배치 (SCR_*) |
-| 상태 | 작성 전 |
-| 버전 | 0.1 |
+| 상태 | 검토 중 |
+| 버전 | 0.2 |
 | 작성 | 박태희, 유휘경 |
 
 ## 규칙
 
 - 코드에는 **토큰 이름만** 쓴다. 새 색 값(hex)을 직접 넣지 않는다.
-- 공통 값은 `src/index.css`의 `:root` 변수로 둔다. ({{Tailwind를 쓸지 미정: 유휘경 확인}})
+- 공통 값은 `src/index.css`의 `:root` 변수로 둔다. 일반 CSS를 쓴다.
 - 여기 없는 값이 필요하면 먼저 이 문서에 추가하고 쓴다.
 
-## 1. 컬러
+## 1. 컬러 (임시, 팀이 정함)
 
 | 토큰 | 값 | 쓰는 곳 |
 | --- | --- | --- |
-| `--color-ink` | `#212121` | 기본 글자, 검정 버튼 |
-| `--color-muted` | `#5c5c5c` | 보조 글자 |
-| `--color-line` | `#c4c4c4` | 테두리 |
-| `--color-surface` | `#f5f5f5` | 회색 바탕 |
-| `--color-card-gold` | `#c9b98a` | 몬스터 카드 테두리 |
-| `--color-card-cream` | `#f3eee0` | 몬스터 카드 바탕 |
-| `--color-code-bg` | `#212121` | agent.md 파일 창 |
-| `--color-accent` | {{미정: 브랜드 정한 뒤}} | 강조 |
+| `--color-main` | `#0E5038` 딥 그린 | 버튼, 제목 강조 |
+| `--color-point` | `#F2B84B` 골든 옐로우 | 강조 바탕, 표시. **글자색으로는 쓰지 않는다** (배경과 비슷해 안 보임) |
+| `--color-text` | `#163729` 다크 그린 | 글자 |
+| `--color-bg` | `#FFFEF5` 아이보리 | 배경 |
 
 ## 2. 글자
 
@@ -35,11 +31,10 @@
 | `--font-display` | 48px / 700 | 메인 첫 화면 제목 |
 | `--font-h1` | 30px / 700 | 페이지 제목 |
 | `--font-h2` | 22px / 700 | 구역 제목 |
-| `--font-body` | 14px / 400 | 본문 |
+| `--font-body` | 16px / 400 | 본문 |
 | `--font-caption` | 12px / 400 | 설명, 주석 |
-| `--font-code` | 13px (11~20 조절) | 파일 창 |
 
-글꼴: Noto Sans KR / 코드: Menlo, Consolas
+글꼴: Noto Sans KR
 
 ## 3. 간격·모서리
 
@@ -47,27 +42,23 @@
 | --- | --- |
 | `--space-1` ~ `--space-6` | 4, 8, 12, 16, 24, 48px |
 | `--radius-pill` | 40px (버튼, 칩) |
-| `--radius-card` | 8px |
+| `--radius-card` | 10px |
+| `--gap-card-main` | 16px (메인 카드 간격) |
+| `--gap-card-list` | 28px (목록 카드 간격) |
 | `--width-page` | 최대 1120px |
 
-## 4. 재사용 컴포넌트
+## 4. 컴포넌트
 
-| ID | 이름 | 파일 | 쓰는 화면 | 상태 | 담당 |
-| --- | --- | --- | --- | --- | --- |
-| C_01 | Header | `header.jsx` | 전체 | 기본 / 메뉴 열림 | {{유휘경}} |
-| C_02 | Breadcrumb | `breadcrumb.jsx` | 목록, 상세 | - | |
-| C_03 | Footer | `footer.jsx` | 전체 | - | |
-| C_04 | CharacterCard | `character-card.jsx` | 메인, 목록 | 기본 / hover / Soon | |
-| C_05 | MonsterCard | `monster-card.jsx` | 상세 | 기본 / 이름 수정 중 | |
-| C_06 | Chip | `chip.jsx` | 여러 곳 | 기본 / 선택됨 | |
-| C_07 | Dice | `dice.jsx` | 상세 | ? / 굴리는 중 / 결과 | |
-| C_08 | Button | `button.jsx` | 여러 곳 | 검정 / 외곽선 / 아이콘 | |
-| C_09 | AgentFileViewer | `agent-file-viewer.jsx` | 상세 | 나란히 / 한 언어 | |
-| C_10 | CopyBar | `copy-bar.jsx` | 상세 | 기본 / 복사됨 | |
-| {{C_11}} | | | | | |
+| ID | 이름 | 파일 | 쓰는 화면 | 담당 |
+| --- | --- | --- | --- | --- |
+| C_01 | Header | `src/components/header.jsx` | 전체 | 유휘경 |
+| C_03 | Footer | `src/components/footer.jsx` | 전체 | 유휘경 |
+| C_04 | CharacterCard | `src/components/character-card.jsx` | 메인, 목록 | 유휘경 |
+| C_12 | GuideBubble | `src/components/guide-bubble.jsx` | 상세 | 김현근 |
 
 ## 개정
 
 | 버전 | 날짜 | 바뀐 곳 | 이유 |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-21 | 없음 | 초안 |
+| 0.2 | 2026-12-22 | 색, 모서리, 간격, 컴포넌트 | 기획 확정본의 값에 맞춤 |

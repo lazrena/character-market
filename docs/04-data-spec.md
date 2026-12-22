@@ -3,94 +3,132 @@
 | 항목 | 내용 |
 | --- | --- |
 | 산출물 ID | DOC_04 |
-| 범위 | 화면의 `{{ }}` 자리표시를 채울 데이터의 모양. 캐릭터, agent.md 섹션, 랜덤 후보 |
-| 범위 밖 | 실제 캐릭터 내용 (데이터 파일에 직접 넣는다) |
-| 상태 | 작성 전 |
-| 버전 | 0.1 |
+| 범위 | 화면을 채울 데이터의 모양과 개수 |
+| 범위 밖 | 후보를 만드는 프롬프트 (DOC_06), 레퍼런스 (DOC_07) |
+| 상태 | 검토 중 |
+| 버전 | 0.9 |
 | 작성 | 박태희, 한석규 |
-| 코드 위치 | `src/data/` (데이터는 이 폴더 한 곳에서만 관리) |
+| 코드 위치 | 캐릭터 내용은 `src/pages/`, 주사위 데이터(도전)는 `src/data/` |
 
-## 1. Character (캐릭터 1명)
+## 1. 필수: 캐릭터 7명
 
-| 필드 | 타입 | 필수 | 설명 | 예시 |
-| --- | --- | --- | --- | --- |
-| id | string | O | 주소에 쓰는 영문 id | `malang` |
-| name | string | O | 기본 이름 | `말랑이` |
-| roleTag | string | O | 역할 태그 | `휴식 코치` |
-| hashtags | string[] | O | 해시태그 3개 | `['막막할때', '다정한말투', '짧은답']` |
-| headline | string | O | 상세 큰 제목 | `할 일 많을 때 옆에서 느긋하게 정리해 주는 친구` |
-| imageUrl | string | O | 이미지 경로 | `/images/malang.png` |
-| defaultLine | string | O | 주사위 전 기본 대사 | `천천히 해도 괜찮아요.` |
-| sections | AgentSection[] | O | agent.md 섹션 5개 | 아래 2 |
+캐릭터 내용은 데이터 파일로 나누지 않고 **상세페이지 7개(`src/pages/`)에 직접 적는다.** 넣을 글은 `docs/md/`에 있다.
 
-## 2. AgentSection (agent.md 섹션)
-
-| 필드 | 타입 | 설명 |
+| 화면에 넣을 것 | 어디에 보이나 | 가져올 곳 |
 | --- | --- | --- |
-| key | `'role'` `'tone'` `'tasks'` `'rules'` `'never'` | 섹션 종류 (역할·말투·할 일·규칙·금지) |
-| linesKo | string[] | 한국어 줄 (읽기용) |
-| linesEn | string[] | 영어 원문 줄 (복사됨). **한국어와 줄 수가 같아야 한다** |
-| roleNote | string | 이 섹션이 하는 일 (주석 줄로 보임) |
-| changeNote | string | 바꾸면 달라지는 점 (주석 줄로 보임) |
+| 이름, 잘하는 일 | 목록 카드, 상세 카드 | `md/site-content.md` |
+| 소개 한 줄, 칩 3개 | 목록 카드, 상세 위쪽 | `md/site-content.md` |
+| 이미지 | 목록 카드, 상세 카드 | `/images/` 폴더 (준비 중) |
+| agent.md 5칸 | 상세 오른쪽 | `md/*-ko.md` |
+| 말풍선 설명 5개 | 상세 왼쪽 | `md/site-content.md` |
 
-## 3. RandomOption (주사위 후보)
+| 번호 | 이름 | 잘하는 일 | 파일 |
+| --- | --- | --- | --- |
+| 1 | 물음표 | 질문 코치 | `question-mark-ko.md` |
+| 2 | 메타뭉 | 이해 확인 | `metamoong-ko.md` |
+| 3 | 이선생 | 시험 공부 | `teacher-lee-ko.md` |
+| 4 | 심리상 | 고민 들어 주기 | `simlisang-ko.md` |
+| 5 | 오비서 | 할 일 정리 | `secretary-oh-ko.md` |
+| 6 | 윤민수 | #바이브코딩 | `vibe-yoon-ko.md` |
+| 7 | 최 맥컬리스터 | 운동 코치 | `mcallister-web-ko.md` |
+
+## 2. 필수: 상품 카드에 넘기는 값
+
+`CharacterCard`에 `imageUrl`, `name`, `description`(소개 한 줄), `hashtags`(칩 3개)를 넘긴다.
+
+---
+
+# 아래는 도전 (필수가 끝난 뒤에 본다)
+
+주사위를 만들 때 쓰는 데이터다. 초안은 `docs/data-draft/`에 있다.
+
+## 4. Trait (`traits.jsx`, 성격)
 
 | 필드 | 타입 | 설명 | 예시 |
 | --- | --- | --- | --- |
-| id | string | 후보 id | `calm` |
-| label | string | 화면에 보이는 값 | `느긋한` |
-| labelEn | string | 영어 원문에 들어갈 값 | `calm` |
-| line | string | 대사 예시 (성격만) | `천천히 해도 괜찮아요.` |
-| weight | number | 뽑힐 확률. 1~5, 클수록 자주 | `3` |
+| id | string | 영문 id | `ballpark-gallery` |
+| label | string | 칩에 보이는 말 | `야갤 죽돌이인` |
+| labelEn | string | 영어 원문에 들어갈 말 | `terminally online baseball forum regular` |
+| toneKo | string | 말투 지시 한 줄 | `'ㄹㅇㅋㅋ', '팩트임'으로 짧게 끊어 말한다.` |
+| toneEn | string | 위 문장의 영어 | `Talk in clipped forum style.` |
+| mood | string | `normal` `funny` `weird` | `weird` |
+| weight | number | 뽑힐 확률. 클수록 자주 | `4` |
+| lines | string[] | 카드에 나올 대사 5개. `{호칭}`이 한 번 들어감 | `{호칭}, 경기 끝. 저장 안 했으면 몰수패임 ㅅㄱ` |
 
-| 후보 묶음 | 개수 | 범위 |
+## 5. Title (`titles.jsx`, 호칭)
+
+| 필드 | 타입 | 설명 | 예시 |
+| --- | --- | --- | --- |
+| id | string | 영문 id | `haengnim` |
+| label | string | 부르는 말 | `행님~` |
+| mood | string | `normal` `funny` `weird` | `funny` |
+| weight | number | 뽑힐 확률 | `3` |
+
+## 6. 뽑는 법과 확률
+
+주사위 한 번에 세 가지를 모두 뽑는다. 칸마다 따로 뽑으면 S급이 약 500번에 1번이라, **등급을 먼저 뽑고** 거기에 맞게 채운다.
+
+| 등급 | 확률 (`GRADE_RATE`) | 멀쩡한 칸 |
 | --- | --- | --- |
-| 성격 | {{10}}개 | {{캐릭터마다 / 공통 중 미정}} |
-| 호칭 | {{10}}개 | 공통 |
-| 이름 조각 (하면 좋음) | 앞 1~2글자 10개, 뒤 1글자 10개 | 공통 |
+| SS급 | 1% | 3개, 이름은 레어 |
+| S급 | 4% | 3개, 이름은 멋있는 이름 |
+| A급 | 15% | 2개 |
+| B급 | 30% | 1개 |
+| 얼탱이급 | 50% | 0개 |
 
-## 4. 코드 예시 (JavaScript)
+1. 위 확률로 등급을 뽑는다.
+2. A급과 B급은 어느 칸을 멀쩡하게 할지 무작위로 고른다.
+3. 멀쩡한 칸: 성격·호칭은 `normal`에서, 이름은 `givenCool` 80% / `rareNames` 20%에서 뽑는다. (S급과 SS급은 표를 따른다)
+4. 나머지 칸: 성격·호칭은 `funny`와 `weird`에서 weight대로(약 1 : 2), 이름은 `givenPlain` `givenForeign` `givenCute` `givenSilly`에서 뽑는다.
 
-레포가 JavaScript라서 JSDoc 주석으로 모양을 적는다. TypeScript로 바꿀지는 {{미정: 한석규 확인}}
+- S급 이상은 평균 20번에 1번 나온다. 처음 20회 안에 나올 확률은 약 64%, 커피로 한 번 충전한 40회 안에는 약 87%다.
+- SS급은 평균 100번에 1번이고, 20회 안에 나올 확률은 약 18%다.
+- 난이도를 바꾸려면 `GRADE_RATE` 숫자만 고친다.
 
-```js
-// src/data/characters.js
+## 7. NamePiece (`name-pieces.jsx`)
 
-/**
- * @typedef {'role' | 'tone' | 'tasks' | 'rules' | 'never'} SectionKey
- *
- * @typedef {Object} AgentSection
- * @property {SectionKey} key
- * @property {string[]} linesKo
- * @property {string[]} linesEn
- * @property {string} roleNote
- * @property {string} changeNote
- *
- * @typedef {Object} Character
- * @property {string} id
- * @property {string} name
- * @property {string} roleTag
- * @property {string[]} hashtags
- * @property {string} headline
- * @property {string} imageUrl
- * @property {string} defaultLine
- * @property {AgentSection[]} sections
- */
+| 필드 | 개수 | 설명 | 예시 |
+| --- | --- | --- | --- |
+| surnameCommon | 40 | 흔한 성 | `김` |
+| surnameRare | 40 | 실제로 있는 특이한 성 | `제갈` |
+| givenPlain | 50 | 구수한 한국 이름 | `춘식` |
+| givenForeign | 25 | 외국 이름 | `제임스` |
+| givenCute | 25 | 귀여운 이름 | `두부` |
+| givenCool | 25 | 멋있는 이름 | `청룡` |
+| givenSilly | 25 | 바보 같은 이름 | `빙구` |
+| rareNames | 30 | 레어템. 통째로 나오는 유명한 이름 | `홍길동` |
+| blockedNames | 10 | 비하나 욕으로 읽혀서 다시 뽑을 이름 | `홍어벙` |
 
-/** @type {Character[]} */
-export const characterList = [
-  // { id: 'malang', name: '말랑이', ... }
-];
-```
+성 80개 중 하나와 이름 150개 중 하나를 띄어쓰기 없이 붙인다. 예: `제갈` + `춘식` = `제갈춘식`. 가장 긴 이름은 7글자다.
 
-## 5. 데이터 만드는 법
+레어 이름은 성을 붙이지 않고 통째로 나온다.
 
-1. LLM 프롬프트로 후보 초안을 만든다. (프롬프트: {{링크 넣기}})
-2. 사람이 읽고 고쳐서 `src/data/`에 넣는다.
-3. 넣기 전 확인: 한국어·영어 줄 수가 같은가, weight가 비어 있지 않은가, 금지된 표현은 없는가.
+## 8. 메인 화면 내용 (필수, `HomePage`에 직접 적기)
+
+| 이름 | 모양 | 채우는 법 |
+| --- | --- | --- |
+| heroAgentList | `{ id, imageUrl, imageAlt, line }[]` | 이상한 에이전트, 똑똑한 에이전트 2개. 문구는 SCR_MAIN |
+| compareExample | `{ question, basicAnswer, characterId, characterAnswer }` | 실제 AI에 넣어 받은 대답 |
+| faqList | `{ id, question, answer }[]` | 팀이 직접 |
+
+## 9. 넣기 전 확인
+
+1. 한국어와 영어의 줄 수가 같은가
+2. `{호칭}`이 대사마다 한 번 있고 바로 뒤가 쉼표인가
+3. id가 겹치지 않는가
+4. weight가 mood와 맞는가
+5. 사람이 소리 내어 읽어 보고 어색한 것을 뺐는가
 
 ## 개정
 
 | 버전 | 날짜 | 바뀐 곳 | 이유 |
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-21 | 없음 | 초안 |
+| 0.2 | 2026-12-22 | 전체 | 발제 필수 칸에 맞추고, 와이어프레임에 나온 칸과 개수를 정함 |
+| 0.3 | 2026-12-22 | 4, 5, 6 | 정상이 희귀하게 나오도록 확률을 바꿈 |
+| 0.4 | 2026-12-22 | 1, 7 | 이름을 성 + 이름 방식으로 바꿈 |
+| 0.5 | 2026-12-22 | 6, 7 | 등급 확률 추가, 이름 주사위를 필수로 바꿈 |
+| 0.6 | 2026-12-22 | 6, 7 | 주사위 하나로 바뀌어 등급을 먼저 뽑는 방식으로 바꿈 |
+| 0.7 | 2026-12-22 | 8 | 첫 화면 장면 데이터 추가 |
+| 0.8 | 2026-12-22 | 8 | 첫 화면 데이터를 두 에이전트로 바꿈 |
+| 0.9 | 2026-12-22 | 1, 2, 3 | 캐릭터 내용을 상세페이지에 직접 적기로 하고, 주사위 데이터는 도전으로 옮김 |
