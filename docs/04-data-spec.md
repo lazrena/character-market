@@ -6,13 +6,69 @@
 | 범위 | 화면을 채울 데이터의 모양과 개수 |
 | 범위 밖 | 후보를 만드는 프롬프트 (DOC_06), 레퍼런스 (DOC_07) |
 | 상태 | 검토 중 |
-| 버전 | 0.9 |
+| 버전 | 1.0 |
 | 작성 | 박태희, 한석규 |
-| 코드 위치 | 캐릭터 내용은 `src/pages/`, 주사위 데이터(도전)는 `src/data/` |
+| 코드 위치 | 캐릭터 내용은 `src/data/items.js`, 주사위 데이터(도전)는 `src/data/` |
 
 ## 1. 필수: 캐릭터 7명
 
-캐릭터 내용은 데이터 파일로 나누지 않고 **상세페이지 7개(`src/pages/`)에 직접 적는다.** 넣을 글은 `docs/md/`에 있다.
+캐릭터 내용은 **`src/data/items.js` 한 곳에** 적는다. 목록, 상세, 메인 추천이 모두 이 파일을 쓴다. 넣을 글은 `docs/md/`에 있다.
+
+### items.js 항목
+
+**이름은 아래 그대로 쓴다.** 바꾸려면 먼저 이 표를 고치고 팀에 알린다.
+
+| 항목 | 형태 | 설명 | 예시 (오비서) |
+| --- | --- | --- | --- |
+| `id` | 숫자 | 데이터를 찾는 번호. 1~7, 겹치지 않음. 화면에는 보이지 않음 | `5` |
+| `name` | 글자 | 이름 | `"오비서"` |
+| `category` | 글자 | 잘하는 일 | `"할 일 정리"` |
+| `imageUrl` | 글자 | 이미지 주소 | `"/images/secretary-oh.png"` |
+| `description` | 글자 | 소개 한 줄 (목록 카드) | `"오늘 할 세 가지와 지금 시작할 하나를 골라 주는 비서"` |
+| `hashtags` | 글자 목록 3개 | 칩. `#`은 빼고 적음 | `["오늘세가지", "결론먼저", "정중한말투"]` |
+| `headline` | 글자 | 상세의 큰 제목 | `"할 일이 쌓였을 때 지금 할 하나를 골라 주는 비서"` |
+| `sections` | 묶음 목록 5개 | 역할·말투·할 일·규칙·금지 순서. 아래 표 | - |
+| `example` | 글자 | agent.md의 `## 예시`. 화면에는 안 보이고 복사할 때만 들어감 | - |
+
+`sections` 한 칸의 모양
+
+| 항목 | 설명 |
+| --- | --- |
+| `name` | `"역할"` `"말투"` `"할 일"` `"규칙"` `"금지"` |
+| `text` | 그 칸의 글. 호칭 자리는 `{호칭}`으로 적는다 |
+| `guide` | 말풍선 글 |
+
+```js
+// src/data/items.js
+export const items = [
+  {
+    id: 5,
+    name: "오비서",
+    category: "할 일 정리",
+    imageUrl: "/images/secretary-oh.png",
+    description: "오늘 할 세 가지와 지금 시작할 하나를 골라 주는 비서",
+    hashtags: ["오늘세가지", "결론먼저", "정중한말투"],
+    headline: "할 일이 쌓였을 때 지금 할 하나를 골라 주는 비서",
+    sections: [
+      { name: "역할", text: "...", guide: "..." },
+      { name: "말투", text: '- 사용자 호칭: "{호칭}"\n...', guide: "..." },
+      // 할 일, 규칙, 금지
+    ],
+    example: "...",
+  },
+  // ... 모두 7명
+];
+```
+
+상세에서 찾는 법: 주소의 `id`는 글자라서 숫자로 바꿔 비교한다.
+
+```js
+const { id } = useParams();
+const item = items.find((item) => item.id === Number(id));
+// item이 없으면 "캐릭터를 찾을 수 없습니다"를 보여 준다
+```
+
+### 넣을 글은 어디서 가져오나
 
 | 화면에 넣을 것 | 어디에 보이나 | 가져올 곳 |
 | --- | --- | --- |
@@ -34,7 +90,7 @@
 
 ## 2. 필수: 상품 카드에 넘기는 값
 
-`CharacterCard`에 `imageUrl`, `name`, `description`(소개 한 줄), `hashtags`(칩 3개)를 넘긴다.
+`CharacterCard`에 `id`(상세 링크용), `imageUrl`, `name`, `description`(소개 한 줄), `hashtags`(칩 3개)를 넘긴다.
 
 ---
 
@@ -108,8 +164,8 @@
 | 이름 | 모양 | 채우는 법 |
 | --- | --- | --- |
 | heroAgentList | `{ id, imageUrl, imageAlt, line }[]` | 이상한 에이전트, 똑똑한 에이전트 2개. 문구는 SCR_MAIN |
-| compareExample | `{ question, basicAnswer, characterId, characterAnswer }` | 실제 AI에 넣어 받은 대답 |
-| faqList | `{ id, question, answer }[]` | 팀이 직접 |
+| compareExample | `{ question, basicAnswer, characterId, characterAnswer }` | 실제 AI에 넣어 받은 대답. 캐릭터는 오비서(`characterId: 5`) |
+| faqList | `{ id, question, answer }[]` | SCR_MAIN의 Q&A 표 |
 
 ## 9. 넣기 전 확인
 
@@ -132,3 +188,4 @@
 | 0.7 | 2026-12-22 | 8 | 첫 화면 장면 데이터 추가 |
 | 0.8 | 2026-12-22 | 8 | 첫 화면 데이터를 두 에이전트로 바꿈 |
 | 0.9 | 2026-12-22 | 1, 2, 3 | 캐릭터 내용을 상세페이지에 직접 적기로 하고, 주사위 데이터는 도전으로 옮김 |
+| 1.0 | 2026-12-23 | 1, 2, 8 | 캐릭터 내용을 `items.js` 한 곳에 적기로 하고 항목 이름을 정함 |

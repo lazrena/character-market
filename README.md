@@ -20,9 +20,10 @@ agent.md의 구조를 학습하며 내게 필요한 에이전트를 디자인할
 
 ## 주요기능
 
-- **메인:** 슬라이드 2장, 같은 질문의 대답 비교, agent.md 5칸 배우기, 추천 캐릭터 3명, Q&A
+- **메인:** 슬라이드 2장, 같은 질문의 대답 비교, 추천 캐릭터 3명(랜덤), Q&A
 - **목록:** 캐릭터 카드 7개, 준비 중(Soon) 카드 1개
 - **상세:** 캐릭터 카드와 말풍선, agent.md 5칸, 내 호칭 입력, agent.md 복사하기
+- **없는 주소:** 안내 문구와 목록으로 가는 버튼
 
 필수 기능이 끝나면 주사위로 이름·성격·호칭 뽑기와 카드 등급에 도전합니다.
 
@@ -58,7 +59,7 @@ App (라우트 설정)
 │   └── CharacterCard × 3
 ├── ListPage          /items
 │   └── CharacterCard × 7
-├── 상세페이지 7개     /items/1 ~ /items/7
+├── DetailPage        /items/:id
 │   └── GuideBubble
 └── Footer
 ```
@@ -68,14 +69,14 @@ App (라우트 설정)
 ```text
 src/
 ├── components/   공통 컴포넌트 (Header, Footer, CharacterCard, GuideBubble)
-├── pages/        페이지 (HomePage, ListPage, 상세페이지 7개)
-├── data/         주사위 데이터 (도전: 성격, 호칭, 이름)
+├── pages/        페이지 (HomePage, ListPage, DetailPage)
+├── data/         캐릭터 7명 데이터 (items.js), 주사위 데이터 (도전)
 ├── App.jsx       라우트 설정
 └── index.css     공통 스타일
 docs/             산출물
 ```
 
-캐릭터 7명의 내용은 상세페이지에 직접 적습니다.
+캐릭터 7명의 내용은 `src/data/items.js` 한 곳에 적고, 목록과 상세가 함께 씁니다.
 
 ## 실행방법
 
