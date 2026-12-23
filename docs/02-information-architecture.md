@@ -50,7 +50,7 @@
 | 헤더 | 로고·이름 / (메인만) 구역 메뉴 / Marketplace ▾ · agent.md란? | 전체 |
 | 경로 줄 | 홈 › 캐릭터 목록 › 캐릭터 이름 | SCR_LIST, SCR_DETAIL |
 | 푸터 | 사이트 이름, 팀, © | 전체 |
-| 하단 복사 바 | 이름, 글자 수 + [agent.md 복사하기] | SCR_DETAIL |
+| 하단 복사 바 | 이름, 글자 수, 쓰는 법 3단계 + [agent.md 복사하기] | SCR_DETAIL |
 
 ## 개정
 
