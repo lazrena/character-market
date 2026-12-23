@@ -46,5 +46,5 @@
 | 무엇 | 어디 |
 | --- | --- |
 | WBS, 일정 | [WBS](https://claude.ai/artifact/FWGv3UUDyhwWNKerkh8JQC) |
-| 와이어프레임 원본 | [디자인 캔버스](https://claude.ai/artifact/TYSeEdyWhc54gzMFSzcF4v) |
+| 와이어프레임 원본 | [디자인 캔버스](https://claude.ai/artifact/TYSeEdyWhc54gzMFSzcF4v) "와이어프레임" 페이지의 메인, 캐릭터 목록, 캐릭터 상세 A, 없는 주소 안내 (다른 보드와 페이지는 예전 안) |
 | 코드 규칙 | 노션 코드 약속, 깃허브 규칙 ([링크 넣기]) |
