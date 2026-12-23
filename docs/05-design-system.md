@@ -6,7 +6,7 @@
 | 범위 | 색, 글자, 간격, 모서리 값(토큰)과 재사용 컴포넌트 목록 |
 | 범위 밖 | 화면 배치 (SCR_*) |
 | 상태 | 검토 중 |
-| 버전 | 0.2 |
+| 버전 | 0.3 |
 | 작성 | 박태희, 유휘경 |
 
 ## 규칙
@@ -54,7 +54,7 @@
 | C_01 | Header | `src/components/header.jsx` | 전체 | 유휘경 |
 | C_03 | Footer | `src/components/footer.jsx` | 전체 | 유휘경 |
 | C_04 | CharacterCard | `src/components/character-card.jsx` | 메인, 목록 | 유휘경 |
-| C_12 | GuideBubble | `src/components/guide-bubble.jsx` | 상세 | 김현근 |
+| C_12 | GuideBubble | `src/components/guide-bubble.jsx` | 상세 | 한석규 |
 
 ## 개정
 
@@ -62,3 +62,4 @@
 | --- | --- | --- | --- |
 | 0.1 | 2026-12-21 | 없음 | 초안 |
 | 0.2 | 2026-12-22 | 색, 모서리, 간격, 컴포넌트 | 기획 확정본의 값에 맞춤 |
+| 0.3 | 2026-12-23 | 컴포넌트 | GuideBubble 담당을 한석규로 바꿈 |
