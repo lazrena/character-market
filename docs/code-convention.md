@@ -4,7 +4,7 @@
 
 이 문서는 페르페르 스튜디오(불4조) 팀의 코드 작성 약속입니다.
 
-> **우리 기술:** Vite + React + JavaScript(`.jsx`) + 일반 CSS. TypeScript, Tailwind, Next.js는 쓰지 않습니다.
+> **우리 기술:** Vite + React(`.jsx`) + JavaScript(`.js`) + 일반 CSS. TypeScript, Tailwind, Next.js는 쓰지 않습니다.
 
 실무 팀이 실제로 쓰는 방식을 기준으로 했고, 처음 협업하는 팀원도 지킬 수 있도록 꼭 필요한 것만 남겼습니다.
 
@@ -130,17 +130,18 @@ src/
 ├─ components/    # 여러 화면에서 쓰는 컴포넌트 (header.jsx, footer.jsx, character-card.jsx, guide-bubble.jsx)
 ├─ pages/         # 화면 (home-page.jsx, list-page.jsx, detail-page.jsx)
 ├─ data/          # 데이터 (items.js)
+├─ assets/
+│  └─ images/     # 화면에 쓰는 이미지 (캐릭터, 메인 슬라이드)
 ├─ App.jsx        # 주소 연결표 (Routes)
 ├─ main.jsx       # 시작점 (BrowserRouter)
 └─ index.css      # 공통 색, 글꼴, 간격
-public/
-└─ images/        # 캐릭터 이미지
 ```
 
 > `App.jsx`와 `main.jsx`는 Vite가 만든 이름을 그대로 씁니다.
 
 ### 규칙
 
+- 화면에 쓰는 이미지는 모두 **`src/assets/images/`** 에 둡니다. 쓸 때는 파일 맨 위에서 `import`로 불러옵니다. `"/src/assets/..."`처럼 글자로 적으면 배포한 뒤에 이미지가 안 나옵니다.
 - **컴포넌트 1개 = 파일 1개**입니다. 파일 이름과 컴포넌트 이름을 맞춥니다.
   - `character-card.jsx` 안에는 `CharacterCard`가 있습니다.
 - 컴포넌트의 CSS는 같은 이름으로 옆에 둡니다. `character-card.jsx` 옆에 `character-card.css`
@@ -348,12 +349,14 @@ export default function DetailPage() {
 
 ```js
 // src/data/items.js
+import questionMarkImage from "../assets/images/question-mark.png";
+
 export const items = [
   {
     id: 1,
     name: "물음표",
     category: "질문 코치",
-    imageUrl: "/images/question-mark.png",
+    imageUrl: questionMarkImage,
     description: "먼저 답하고, 다음 질문을 건네는 친구",
     // 나머지 항목은 DOC_04 참고
   },
@@ -379,8 +382,8 @@ export const items = [
 setIsCopied(true);
 
 // ○ 이유를 알려 주는 주석
-// 화면이 다시 그려질 때 추천이 바뀌지 않게 처음 한 번만 뽑습니다.
-const [recommendedItems] = useState(() => pickRandomItems(items));
+// 화면이 다시 그려질 때 추천이 바뀌지 않게 컴포넌트 함수 밖에서 한 번만 뽑습니다.
+const recommendedItems = pickRandomItems(items);
 ```
 
 ---

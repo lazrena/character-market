@@ -54,7 +54,7 @@ list-page | main |
 
 | 노드 | 어디서 오나 | 없을 때 |
 | --- | --- | --- |
-| 이미지 | `items.js`의 `imageUrl` | 회색 바탕 |
+| 이미지 | `items.js`의 `imageUrl` (파일은 `src/assets/images/`) | 회색 바탕 |
 | 이름, 소개 한 줄, 칩 3개 | `items.js`의 `name`, `description`, `hashtags` | 비워 두지 않음 |
 
 ## 상태
