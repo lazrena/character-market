@@ -151,7 +151,7 @@ src/
 | --- | --- |
 | `App.jsx`, `package.json` | 한석규 |
 | `index.css` | 유휘경 |
-| `items.js` | 박태희 |
+| `items.js` | 김현근 |
 
 - 이미지 파일 이름도 소문자 + 하이픈으로 씁니다. `Cute Cat.PNG` → `cute-cat.png`
 
