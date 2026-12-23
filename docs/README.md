@@ -11,9 +11,9 @@
 | DOC_01 | [01-prd.md](./01-prd.md) | 왜, 누구를 위해, 무엇을 | 검토 중 | 12/22 |
 | DOC_02 | [02-information-architecture.md](./02-information-architecture.md) | 페이지 구조, 이동 흐름 | 검토 중 | 12/22 |
 | DOC_03 | [03-requirements.md](./03-requirements.md) | 요구사항 (기능명세 포함) | 검토 중 | 12/22 |
-| SCR_MAIN | [screens/SCR_MAIN.md](./screens/SCR_MAIN.md) | 메인 화면 | 검토 중 | 12/23 |
-| SCR_LIST | [screens/SCR_LIST.md](./screens/SCR_LIST.md) | 캐릭터 목록 화면 | 검토 중 | 12/23 |
-| SCR_DETAIL | [screens/SCR_DETAIL.md](./screens/SCR_DETAIL.md) | 캐릭터 상세 화면 | 검토 중 | 12/23 |
+| SCR_MAIN | [screens/SCR_MAIN.md](./screens/SCR_MAIN.md) | 메인 화면 | 확정 | 12/23 |
+| SCR_LIST | [screens/SCR_LIST.md](./screens/SCR_LIST.md) | 캐릭터 목록 화면 | 확정 | 12/23 |
+| SCR_DETAIL | [screens/SCR_DETAIL.md](./screens/SCR_DETAIL.md) | 캐릭터 상세 화면 | 확정 | 12/23 |
 | DOC_04 | [04-data-spec.md](./04-data-spec.md) | 캐릭터, agent.md, 랜덤 후보 데이터 | 검토 중 | 12/23 |
 | DOC_05 | [05-design-system.md](./05-design-system.md) | 컬러, 글자, 간격, 컴포넌트 | 검토 중 | 12/23~24 |
 | DOC_06 | [06-data-prompts.md](./06-data-prompts.md) | 성격·대사, 호칭, 이름, agent.md 생성 프롬프트 | 검토 중 | 12/22 |
@@ -46,5 +46,5 @@
 | 무엇 | 어디 |
 | --- | --- |
 | WBS, 일정 | [WBS](https://claude.ai/artifact/FWGv3UUDyhwWNKerkh8JQC) |
-| 와이어프레임 원본 | [디자인 캔버스](https://claude.ai/artifact/TYSeEdyWhc54gzMFSzcF4v) "와이어프레임" 페이지의 메인, 캐릭터 목록, 캐릭터 상세 A, 없는 주소 안내 (다른 보드와 페이지는 예전 안) |
+| 와이어프레임 원본 | [디자인 캔버스](https://claude.ai/artifact/TYSeEdyWhc54gzMFSzcF4v) "와이어프레임 수정안" 페이지의 "와이어프레임 확정본 (12/23)" 구역 (다른 구역과 페이지는 예전 안이거나 디자인 시안) |
 | 코드 규칙 | 노션 코드 약속, 깃허브 규칙 ([링크 넣기]) |
