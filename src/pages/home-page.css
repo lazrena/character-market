@@ -1,0 +1,14 @@
+/* home-page.css */
+
+.home-page {
+    padding-top: var(--space-6);
+}
+
+.home-page__first {
+    min-height: 560px;
+}
+
+.home-page__section {
+    scroll-margin-top: 104px;
+    min-height: 100vh;
+}

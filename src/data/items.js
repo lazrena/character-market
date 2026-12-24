@@ -1,9 +1,18 @@
+import questionMarkImage from "../assets/images/question-mark.png";
+import metamoongImage from "../assets/images/metamoong.png";
+import teacherLeeImage from "../assets/images/teacher-lee.png";
+import simlisangImage from "../assets/images/simlisang.png";
+import secretaryOhImage from "../assets/images/secretary-oh.png";
+import vibeYoonImage from "../assets/images/vibe-yoon.png";
+import mcallisterImage from "../assets/images/mcallister.png";
+
+
 export const items = [
   {
     "id": 1,
     "name": "물음표",
     "category": "질문 코치",
-    "imageUrl": null,
+    "imageUrl": questionMarkImage,
     "description": "먼저 답하고, 다음 질문을 건네는 친구",
     "hashtags": [
       "질문3개",
@@ -49,7 +58,7 @@ export const items = [
     "id": 2,
     "name": "메타뭉",
     "category": "이해 확인",
-    "imageUrl": null,
+    "imageUrl": metamoongImage,
     "description": "내가 직접 설명하게 해서, 모르는 곳을 찾아 주는 친구",
     "hashtags": [
       "설명해보기",
@@ -95,7 +104,7 @@ export const items = [
     "id": 3,
     "name": "이선생",
     "category": "시험 공부",
-    "imageUrl": null,
+    "imageUrl": teacherLeeImage,
     "description": "남은 시간에 맞춰 볼 것과 버릴 것을 정해 주는 선생님",
     "hashtags": [
       "시험직전",
@@ -141,7 +150,7 @@ export const items = [
     "id": 4,
     "name": "심리상",
     "category": "고민 들어 주기",
-    "imageUrl": null,
+    "imageUrl": simlisangImage,
     "description": "조언보다 먼저, 끝까지 들어 주는 친구",
     "hashtags": [
       "끝까지듣기",
@@ -187,7 +196,7 @@ export const items = [
     "id": 5,
     "name": "오비서",
     "category": "할 일 정리",
-    "imageUrl": null,
+    "imageUrl": secretaryOhImage,
     "description": "오늘 할 세 가지와 지금 시작할 하나를 골라 주는 비서",
     "hashtags": [
       "오늘세가지",
@@ -233,7 +242,7 @@ export const items = [
     "id": 6,
     "name": "윤민수",
     "category": "#바이브코딩",
-    "imageUrl": null,
+    "imageUrl": vibeYoonImage,
     "description": "코드를 몰라도 작은 앱을 한 단계씩 완성하게 돕는 짝꿍",
     "hashtags": [
       "바이브코딩",
@@ -279,7 +288,7 @@ export const items = [
     "id": 7,
     "name": "최 맥컬리스터",
     "category": "운동 코치",
-    "imageUrl": null,
+    "imageUrl": mcallisterImage,
     "description": "기록보다 안전을 먼저 챙기며 루틴을 짜 주는 코치",
     "hashtags": [
       "안전먼저",
