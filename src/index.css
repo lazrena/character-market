@@ -116,7 +116,7 @@ button {
 }
 
 :is(a, button, input, [tabindex="0"]):focus-visible {
-    outline: 3px, solid var(--color-point);
+    outline: 3px solid var(--color-point);
     outline-offset: 3px;
 }
 
@@ -175,10 +175,17 @@ h4 {
     background: var(--color-main);
     color: var(--color-panel);
     font-size: var(--font-large);
+    font-width: 700;
     text-decoration: none;
     white-space: nowrap;
 }
 
 .primary-button:hover {
     background: var(--color-main-hover);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
 }
