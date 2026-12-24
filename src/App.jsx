@@ -1,26 +1,25 @@
 import { Route, Routes } from "react-router-dom";
 import "./App.css";
-import Header from "./components/header";
-import Footer from "./components/footer";
-import DetailPage from "./pages/detail-page";
-import HomePage from "./pages/home-page";
-import Listpage from "./pages/list-page";
+import Footer from "./components/footer.jsx";
+import Header from "./components/header.jsx";
 import ScrollManager from "./components/scroll-manager.jsx";
+import HomePage from "./pages/home-page.jsx";
+import Item from "./pages/Item";
+import ListPage from "./pages/list-page";
 
 function App() {
   return (
-    <>
-      <Header />
+    <div className="app">
       <ScrollManager />
+      <Header />
 
       <Routes>
-        <Route path="/" element={<HomePage />}></Route>
-        <Route path="/items" element={<Listpage />}></Route>
-        {/* item/:id 부분에 1,2,3 같은 캐릭터 번호 들어갑니다. */}
-        <Route path="/items/:id" element={<DetailPage />}></Route>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/items" element={<ListPage />} />
+        <Route path="/items/:id" element={<Item />} />
       </Routes>
       <Footer />
-    </>
+    </div>
   );
 }
 
