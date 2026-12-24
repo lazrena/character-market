@@ -1,22 +1,25 @@
-import { Link, Route, Routes } from "react-router-dom";
+import { Route, Routes } from "react-router-dom";
 import "./App.css";
+import Footer from "./components/footer.jsx";
+import Header from "./components/header.jsx";
+import ScrollManager from "./components/scroll-manager.jsx";
+import HomePage from "./pages/home-page.jsx";
 import Item from "./pages/Item";
+import ListPage from "./pages/list-page";
 
 function App() {
   return (
-    <>
-      <nav>
-        <Link to="/">메인</Link>
-        <Link to="/items">목록</Link>
-        <Link to="/item/2">상세</Link>
-      </nav>
+    <div className="app">
+      <ScrollManager />
+      <Header />
 
       <Routes>
-        <Route path="/" element={""}></Route>
-        <Route path="/items" element={""}></Route>
-        <Route path="/item/:id" element={<Item />}></Route>
+        <Route path="/" element={<HomePage />} />
+        <Route path="/items" element={<ListPage />} />
+        <Route path="/items/:id" element={<Item />} />
       </Routes>
-    </>
+      <Footer />
+    </div>
   );
 }
 
