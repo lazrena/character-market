@@ -15,14 +15,14 @@ agent.md의 구조를 학습하며 내게 필요한 에이전트를 디자인할
 
 - **박태희:** 기획과 총괄. 기획 확정본, 요구사항, 화면설계서, 캐릭터 7명의 agent.md, 데이터 최종 확인, README
 - **한석규:** 개발 환경, 페이지 연결(라우팅), 상세페이지(가이드 말풍선, 호칭 입력, 복사하기), Vercel 배포
-- **유휘경:** 메인 페이지, Header, Footer, 색과 공통 스타일
+- **유휘경:** 메인 페이지, Header, Footer, TOP 버튼, 색과 공통 스타일
 - **김현근:** 캐릭터 카드 컴포넌트(메인과 목록에서 함께 사용), 캐릭터 7명 데이터 파일(`items.js`), 목록 페이지(카드 7개와 준비 중 카드, 카드 배치와 마우스 효과), 빌드 확인
 
 ## 주요기능
 
-- **메인:** 슬라이드 2장, 같은 질문의 대답 비교, 추천 캐릭터 3명(랜덤), Q&A
+- **메인:** 슬라이드 3장(저절로 넘어감), 추천 캐릭터 3명(랜덤), 세 단계 안내, 같은 질문 대답 비교, agent.md 5칸 안내, 자주 묻는 질문. 위쪽 메뉴를 누르면 그 구역으로 내려감
 - **목록:** 캐릭터 카드 7개, 준비 중(Soon) 카드 1개
-- **상세:** 캐릭터 카드와 말풍선, agent.md 5칸, 내 호칭 입력, agent.md 복사하기
+- **상세:** 캐릭터 소개와 복사 버튼, agent.md 칸 메뉴(전체 보기 + 5칸), 말풍선, 내 호칭 입력
 - **없는 주소:** 안내 문구와 목록으로 가는 버튼
 
 필수 기능이 끝나면 주사위로 이름·성격·호칭 뽑기와 카드 등급에 도전합니다.
@@ -45,7 +45,7 @@ agent.md의 구조를 학습하며 내게 필요한 에이전트를 디자인할
 | --- | --- | --- |
 | 박태희 | 기획 · 총괄 | 기획서, 요구사항, 화면설계서, agent.md, 데이터 최종 확인, README, 발표 자료 |
 | 한석규 | 개발 환경 · 라우팅 · 기능 · 배포 | 라우트 연결, 상세페이지, GuideBubble, 호칭 입력, 복사하기, Vercel 배포 |
-| 유휘경 | 컴포넌트 · 스타일링 | 메인 페이지, Header, Footer, 색과 공통 스타일(`index.css`) |
+| 유휘경 | 컴포넌트 · 스타일링 | 메인 페이지, Header, Footer, TopButton, 색과 공통 스타일(`index.css`) |
 | 김현근 | 카드 컴포넌트 · 데이터 · 목록 화면 | CharacterCard, `items.js`, 목록 페이지, 준비 중(Soon) 카드, 빌드 확인 |
 
 QA와 발표는 모두 함께 합니다.
@@ -56,11 +56,13 @@ QA와 발표는 모두 함께 합니다.
 App (라우트 설정)
 ├── Header
 ├── HomePage          /
-│   └── CharacterCard × 3
+│   ├── CharacterCard × 3
+│   └── TopButton
 ├── ListPage          /items
 │   └── CharacterCard × 7
 ├── DetailPage        /items/:id
-│   └── GuideBubble
+│   ├── GuideBubble
+│   └── TopButton
 └── Footer
 ```
 
@@ -68,7 +70,7 @@ App (라우트 설정)
 
 ```text
 src/
-├── components/   공통 컴포넌트 (Header, Footer, CharacterCard, GuideBubble)
+├── components/   공통 컴포넌트 (Header, Footer, CharacterCard, GuideBubble, TopButton)
 ├── pages/        페이지 (HomePage, ListPage, DetailPage)
 ├── data/         캐릭터 7명 데이터 (items.js), 주사위 데이터 (도전)
 ├── App.jsx       라우트 설정
