@@ -19,7 +19,7 @@ export default function Footer() {
               src={imageUrl}
               alt=""
               width="36"
-              hegiht="38"
+              height="38"
             />
           ))}
         </div>
