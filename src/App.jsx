@@ -1,6 +1,7 @@
 import { Link, Route, Routes } from "react-router-dom";
 import "./App.css";
 import Item from "./pages/item";
+import List from "./pages/list";
 
 function App() {
   return (
@@ -13,7 +14,7 @@ function App() {
 
       <Routes>
         <Route path="/" element={""}></Route>
-        <Route path="/items" element={""}></Route>
+        <Route path="/items" element={<List />}></Route>
         <Route path="/item/:id" element={<Item />}></Route>
       </Routes>
     </>
