@@ -1,5 +1,6 @@
 import { Link, Route, Routes } from "react-router-dom";
 import "./App.css";
+import Item from "./pages/item";
 
 function App() {
   return (
@@ -7,13 +8,13 @@ function App() {
       <nav>
         <Link to="/">메인</Link>
         <Link to="/items">목록</Link>
-        <Link to="/item">상세</Link>
+        <Link to="/item/2">상세</Link>
       </nav>
 
       <Routes>
         <Route path="/" element={""}></Route>
         <Route path="/items" element={""}></Route>
-        <Route path="/item" element={""}></Route>
+        <Route path="/item/:id" element={<Item />}></Route>
       </Routes>
     </>
   );
