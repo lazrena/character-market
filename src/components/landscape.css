@@ -1,0 +1,21 @@
+.landscape {
+    height: 252px;
+    background: url("../assets/images/background-meadow.png") 
+    center bottom / max(100%, 1400px) 560px repeat-x;
+    image-rendering: pixelated;
+
+}
+
+.landscape::before {
+    display: block;
+    height: 32px;
+    background: conic-gradient(
+        var(--color-sky) 25%,
+        var(--color-bg) 0 50%,
+        var(--color-sky)0 75%,
+        var(--color-bg) 0
+    )
+    0 0 / 8px 8px;
+    content: "";
+}
+
