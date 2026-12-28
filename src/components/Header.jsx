@@ -12,6 +12,11 @@ const SECTION_MENU_LIST = [
   { id: "faq", label: "자주 묻는 질문" },
 ];
 
+const PAGE_MENU_LIST = [
+  { path: "/", label: "홈" },
+  { path: "/items", label: "캐릭터 목록" },
+];
+
 const SECTION_LINE = 200;
 
 function findCurrentSectionId() {
@@ -35,6 +40,7 @@ function findCurrentSectionId() {
 export default function Header() {
   const [currentSectionId, setCurrentSectionId] = useState("");
   const { pathname } = useLocation();
+  const isHomePage = pathname === "/";
 
   useEffect(() => {
     function handleScroll() {
@@ -62,59 +68,77 @@ export default function Header() {
           <span>페르페르 스튜디오</span>
         </Link>
 
-        <nav className="header__sections" aria-label="메인 구역 메뉴">
-          {SECTION_MENU_LIST.map(({ id, label }) => (
-            <Link
-              key={id}
-              to={`/#${id}`}
-              className="header__section-link"
-              aria-current={id === currentSectionId}
-            >
-              {label}
-            </Link>
-          ))}
-        </nav>
-        {/* Marketplace */}
-        <div className="header__market">
-          <button
-            type="button"
-            className="header__market-button"
-            aria-haspopup="true"
-          >
-            Marketplace
-            <span className="header__market-arrow" aria-hidden="true">
-              ▾
-            </span>
-          </button>
+        {isHomePage && (
+          <nav className="header__sections" aria-label="메인 구역 메뉴">
+            {SECTION_MENU_LIST.map(({ id, label }) => (
+              <Link
+                key={id}
+                to={`/#${id}`}
+                className="header__section-link"
+                aria-current={id === currentSectionId}
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+        )}
 
-          <div className="header__market-menu">
-            <Link
-              to="/items"
-              className="header__market-item header__market-item--link"
+        {/* 메인은 Marketplace, 목록과 상세는 페이지 메뉴 */}
+        {isHomePage ? (
+          <div className="header__market">
+            <button
+              type="button"
+              className="header__market-button"
+              aria-haspopup="true"
             >
-              <span>
-                <b>Persona</b>
-                <small className="header__market-description">
-                  캐릭터 agent.md 고르기
-                </small>
+              Marketplace
+              <span className="header__market-arrow" aria-hidden="true">
+                ▾
               </span>
-              <span aria-hidden="true">›</span>
-            </Link>
+            </button>
 
-            <div
-              className="header__market-item header__market-item--soon"
-              aria-disabled="true"
-            >
-              <span>
-                <b>Skills</b>
-                <small className="header__market-description">
-                  스킬 프리셋 고르기
-                </small>
-              </span>
-              <span className="header__market-tag">Soon</span>
+            <div className="header__market-menu">
+              <Link
+                to="/items"
+                className="header__market-item header__market-item--link"
+              >
+                <span>
+                  <b>Persona</b>
+                  <small className="header__market-description">
+                    캐릭터 agent.md 고르기
+                  </small>
+                </span>
+                <span aria-hidden="true">›</span>
+              </Link>
+
+              <div
+                className="header__market-item header__market-item--soon"
+                aria-disabled="true"
+              >
+                <span>
+                  <b>Skills</b>
+                  <small className="header__market-description">
+                    스킬 프리셋 고르기
+                  </small>
+                </span>
+                <span className="header__market-tag">Soon</span>
+              </div>
             </div>
           </div>
-        </div>
+        ) : (
+          <nav className="header__sections" aria-label="페이지 메뉴">
+            {PAGE_MENU_LIST.map(({ path, label }) => (
+              <Link
+                key={path}
+                to={path}
+                className="header__section-link"
+                aria-current={path === pathname}
+              >
+                {label}
+              </Link>
+            ))}
+          </nav>
+        )}
       </div>
     </header>
   );

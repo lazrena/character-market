@@ -23,7 +23,7 @@ export default function Footer() {
             />
           ))}
         </div>
-        <p className="footer__year">© 2026 12</p>
+        <p className="footer__year">© 2026 </p>
       </div>
     </footer>
   );
