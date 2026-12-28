@@ -1,11 +1,11 @@
 import { Route, Routes } from "react-router-dom";
 import "./App.css";
-import Footer from "./components/footer.jsx";
-import Header from "./components/header.jsx";
-import ScrollManager from "./components/scroll-manager.jsx";
-import HomePage from "./pages/home-page.jsx";
+import Footer from "./components/Footer.jsx";
+import Header from "./components/Header.jsx";
+import ScrollManager from "./components/Scroll-manager.jsx";
+import HomePage from "./pages/Home-page.jsx";
 import Item from "./pages/Item";
-import ListPage from "./pages/list-page";
+import List from "./pages/List.jsx";
 
 function App() {
   return (
@@ -15,7 +15,7 @@ function App() {
 
       <Routes>
         <Route path="/" element={<HomePage />} />
-        <Route path="/items" element={<ListPage />} />
+        <Route path="/items" element={<List />} />
         <Route path="/items/:id" element={<Item />} />
       </Routes>
       <Footer />
