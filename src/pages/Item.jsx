@@ -1,3 +1,4 @@
+// Item.jsx
 import { useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import {
@@ -53,7 +54,9 @@ export default function Item() {
     return (
       <main className="item item--missing page-width">
         <p>캐릭터를 찾을 수 없어요.</p>
-        <Link to="/items" className="text-link">← 캐릭터 목록</Link>
+        <Link to="/items" className="text-link">
+          ← 캐릭터 목록
+        </Link>
       </main>
     );
   }
