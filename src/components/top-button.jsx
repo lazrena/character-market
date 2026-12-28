@@ -1,4 +1,4 @@
-// top-button.jsx
+// Top-button.jsx
 import "../styles/top-button.css";
 
 function handleTopClick() {

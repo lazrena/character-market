@@ -1,3 +1,4 @@
+// Landscape.jsx
 import "../styles/landscape.css";
 
 export default function Landscape() {

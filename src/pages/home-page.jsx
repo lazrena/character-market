@@ -1,4 +1,4 @@
-// home-page.jsx
+// Home-page.jsx
 import "../styles/home-page.css";
 import Landscape from "../components/Landscape";
 import TopButton from "../components/Top-button";
