@@ -1,0 +1,112 @@
+/* character-card.css */
+
+/* 카드 테두리의 연한 청록색은 팀 시안 값. index.css에 아직 없다 */
+.character-card {
+  --card-border: #c6dcdd;
+
+  display: flex;
+  flex-direction: column;
+  padding: 10px 10px 0;
+  border: 1px solid var(--card-border);
+  border-radius: var(--radius-card);
+  background: var(--color-panel);
+  text-decoration: none;
+}
+
+.character-card__picture {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: 208px;
+  padding-bottom: 22px;
+  overflow: hidden;
+  border-radius: var(--radius-button);
+  background: var(--color-line);
+}
+
+.character-card__image {
+  width: 144px;
+  height: 152px;
+  object-fit: cover;
+}
+
+.character-card__body {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: var(--space-4) var(--space-2) 0;
+}
+
+.character-card__title-row {
+  display: flex;
+  align-items: baseline;
+  gap: var(--space-2);
+  white-space: nowrap;
+}
+
+.character-card__name {
+  overflow: hidden;
+  font-size: var(--font-name);
+  text-overflow: ellipsis;
+}
+
+.character-card__category {
+  color: var(--color-muted);
+  font-size: var(--font-small);
+  font-weight: 700;
+}
+
+.character-card__description {
+  margin-top: var(--space-1);
+  color: var(--color-muted);
+  font-size: var(--font-label);
+  line-height: 1.55;
+}
+
+.character-card__chips {
+  margin-block: var(--space-3) var(--space-4);
+}
+
+.character-card__more {
+  margin-top: auto;
+  padding: var(--space-3) 0 14px;
+  border-top: 1px solid var(--color-line);
+  font-size: var(--font-label);
+}
+
+/* 마우스를 올리면 */
+.character-card:hover {
+  border-color: var(--color-text);
+  box-shadow: 0 4px 0 var(--color-text);
+}
+
+.character-card:hover .character-card__image {
+  transform: translateY(-8px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .character-card__image {
+    transition: transform 0.15s steps(3);
+  }
+}
+
+/* 낮은 화면(1280 × 720)에서도 첫 줄 카드가 다 보이게 줄인다 */
+@media (max-height: 800px) {
+  .character-card__picture {
+    height: 136px;
+    padding-bottom: var(--space-2);
+  }
+
+  .character-card__image {
+    width: 108px;
+    height: 114px;
+  }
+
+  .character-card__body {
+    padding-top: var(--space-2);
+  }
+
+  .character-card__chips {
+    margin-block: var(--space-2);
+  }
+}
