@@ -1,119 +1,71 @@
-// List.jsx
+// List.jsx: 캐릭터 목록 화면 (/items)
 import { Link } from "react-router-dom";
+import CharacterCard from "../components/character-card.jsx";
+import Landscape from "../components/Landscape.jsx";
 import { items } from "../data/items.js";
+import "../styles/list.css";
 
-// 그림 칸 배경색 (id 순서)
-const colors = [
-  "#FFF0BD",
-  "#EBE4FF",
-  "#D9EEFF",
-  "#FFE3EA",
-  "#D5F6E6",
-  "#FFE6D2",
-  "#E3EAF3",
-];
+// 제목 옆에 서 있는 캐릭터 3명 (시안과 같은 순서)
+const teamList = [1, 4, 7].map((id) => items.find((item) => item.id === id));
 
-function List() {
+export default function List() {
   return (
-    <main
-      style={{
-        maxWidth: 1120,
-        margin: "0 auto",
-        padding: 24,
-        textAlign: "left",
-      }}
-    >
-      <h1>캐릭터 고르기</h1>
-      <p>
-        도움받고 싶은 일을 골라 보세요. 캐릭터마다 어떤 일을 맡고 어떻게
-        대답하는지 확인할 수 있어요.
-      </p>
+    <main className="list">
+      <header className="list__head">
+        <div className="list__head-inner page-width">
+          <nav className="list__path" aria-label="현재 위치">
+            <Link to="/">홈</Link>
+            <span aria-hidden="true">›</span>
+            <b>캐릭터 목록</b>
+          </nav>
+          <h1 className="list__title">캐릭터 고르기</h1>
+          <p className="list__lead">
+            일 하나씩 잘하는 캐릭터 {items.length}명. 마음에 드는 친구를 눌러
+            보세요.
+          </p>
 
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
-          gap: 28,
-        }}
-      >
-        {items.map((item) => (
-          <Link
-            key={item.id}
-            to={"/items/" + item.id}
-            style={{ color: "inherit", textDecoration: "none" }}
-          >
-            {/* 색깔 칸 + 그림 (public/characters/번호.png) */}
-            <div
-              style={{
-                background: colors[(item.id - 1) % colors.length],
-                height: 220,
-                borderRadius: 10,
-                display: "flex",
-                justifyContent: "center",
-                alignItems: "center",
-              }}
-            >
+          {/* 꾸미기 그림이라 화면 읽기 프로그램은 건너뛴다 */}
+          <div className="list__team" aria-hidden="true">
+            {teamList.map(({ id, imageUrl }) => (
               <img
-                src={item.imageUrl || "/characters/" + item.id + ".png"}
-                alt={item.name}
-                style={{ width: 160, imageRendering: "pixelated" }}
+                key={id}
+                className="list__team-image pixel-image"
+                src={imageUrl}
+                alt=""
               />
-            </div>
+            ))}
+          </div>
+        </div>
+      </header>
 
-            <h3 style={{ marginBottom: 4 }}>
-              {item.name} <small>{item.category.replace("#", "")}</small>
-            </h3>
-            <p style={{ marginTop: 0 }}>{item.description}</p>
-
-            {/* 태그 */}
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
-              {item.hashtags.map((tag) => (
-                <span
-                  key={tag}
-                  style={{
-                    background: "#EFF3DF",
-                    padding: "4px 10px",
-                    borderRadius: 6,
-                    fontSize: 13,
-                  }}
-                >
-                  {tag}
-                </span>
-              ))}
-            </div>
-
-            <p
-              style={{
-                borderTop: "1px solid #ddd",
-                paddingTop: 12,
-                fontWeight: "bold",
-              }}
-            >
-              자세히 보기
-            </p>
-          </Link>
+      <div className="list__grid page-width">
+        {items.map((item) => (
+          <CharacterCard key={item.id} {...item} />
         ))}
 
-        {/* 준비 중 카드: 눌러도 아무 일이 없어요 */}
-        <div
-          style={{
-            border: "2px dashed #aaa",
-            borderRadius: 10,
-            height: 220,
-            alignSelf: "start",
-            boxSizing: "border-box",
-            display: "flex",
-            flexDirection: "column",
-            justifyContent: "center",
-            alignItems: "center",
-          }}
-        >
-          <b>나만의 캐릭터 만들기</b>
-          <span>Soon</span>
+        {/* 준비 중 카드: 눌러도 아무 반응이 없어야 해서 Link 없이 div */}
+        <div className="list__soon">
+          {/* 도트 주사위 */}
+          <svg
+            width="72"
+            height="72"
+            viewBox="0 0 12 12"
+            shapeRendering="crispEdges"
+            aria-hidden="true"
+          >
+            <path d="M1 0h10v1h1v10h-1v1H1v-1H0V1h1z" />
+            <path className="list__soon-face" d="M1 1h10v10H1z" />
+            <path d="M2 2h2v2H2zM8 2h2v2H8zM5 5h2v2H5zM2 8h2v2H2zM8 8h2v2H8z" />
+          </svg>
+          <b className="list__soon-title">내 페르 만들기</b>
+          <p className="list__soon-text">
+            굴리거나 직접 적어서 나만의 agent.md 만들기
+          </p>
+          <span className="list__soon-tag">Coming Soon</span>
         </div>
       </div>
+
+      <Landscape />
     </main>
   );
 }
-
-export default List;

@@ -1,0 +1,136 @@
+/* list.css: 목록 화면 전용 */
+
+.list {
+  flex: 1;
+}
+
+/* 제목 뒤 풀밭 그림 */
+.list__head {
+  height: 312px;
+  background: var(--color-sky) url("../assets/images/background-meadow.png")
+    center bottom / max(100%, 1440px) 560px repeat-x;
+  image-rendering: pixelated;
+}
+
+.list__head-inner {
+  position: relative;
+  height: 100%;
+  padding-top: var(--space-5);
+}
+
+.list__path {
+  display: flex;
+  gap: var(--space-2);
+  font-size: var(--font-label);
+}
+
+.list__title {
+  margin-top: var(--space-4);
+  font-size: var(--font-h1);
+  line-height: 1.25;
+}
+
+.list__lead {
+  margin-top: var(--space-1);
+  font-size: var(--font-medium);
+  font-weight: 500;
+}
+
+.list__team {
+  position: absolute;
+  right: 0;
+  bottom: 20px;
+  display: flex;
+  gap: var(--space-4);
+}
+
+.list__team-image {
+  width: 108px;
+  height: 114px;
+}
+
+.list__grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--gap-card-main);
+  padding-block: 40px 72px;
+}
+
+/* 준비 중 카드: 마우스 효과를 넣지 않는다 */
+.list__soon {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-5);
+  border: 3px dashed var(--color-muted);
+  border-radius: var(--radius-card);
+  background: var(--color-panel);
+  text-align: center;
+  fill: var(--color-text);
+}
+
+.list__soon-face {
+  fill: var(--color-panel);
+}
+
+.list__soon-title {
+  margin-top: var(--space-4);
+  font-size: var(--font-name);
+  font-weight: 900;
+  letter-spacing: var(--letter-title);
+}
+
+.list__soon-text {
+  margin-top: 2px;
+  color: var(--color-muted);
+  font-size: var(--font-label);
+}
+
+.list__soon-tag {
+  margin-top: 18px;
+  padding: 3px 10px;
+  border-radius: var(--radius-button);
+  background: var(--color-muted);
+  color: var(--color-panel);
+  font-size: var(--font-caption);
+  font-weight: 700;
+}
+
+@media (max-height: 800px) {
+  .list__head {
+    height: 210px;
+    /* 글자가 풀밭에 겹치지 않게 그림을 아래로 내린다 */
+    background-position-y: calc(100% + 50px);
+  }
+
+  .list__head-inner {
+    padding-top: var(--space-3);
+  }
+
+  .list__title {
+    margin-top: var(--space-2);
+  }
+
+  .list__grid {
+    padding-top: var(--space-4);
+  }
+}
+
+@media (max-width: 1100px) {
+  .list__grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 760px) {
+  .list__team {
+    display: none;
+  }
+}
+
+@media (max-width: 560px) {
+  .list__grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
