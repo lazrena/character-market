@@ -6,7 +6,7 @@
 | 범위      | 색, 글자, 간격, 모서리 값(토큰), 화면 크기 기준과 재사용 컴포넌트 목록 |
 | 범위 밖   | 화면 배치 (SCR\_\*)                                                    |
 | 상태      | 검토 중                                                                |
-| 버전      | 0.8                                                                    |
+| 버전      | 0.9                                                                    |
 | 작성      | 박태희, 유휘경                                                         |
 
 ## 규칙
@@ -96,14 +96,16 @@
 | 화면 | 첫 화면에 꼭 보이는 것                     | 스크롤할 때                                     |
 | ---- | ------------------------------------------ | ----------------------------------------------- |
 | 메인 | 슬라이드 전체, [에이전트 고르러 가기] 버튼 | 헤더는 위에, TOP 버튼은 오른쪽 아래에 붙어 있다 |
-| 목록 | 제목, 카드 첫 줄 2개 전체                  | 헤더가 위에 붙어 있다                           |
-| 상세 | 캐릭터 그림, 큰 제목, 복사 버튼, 쓰는 법   | 헤더는 위에, TOP 버튼은 오른쪽 아래에 붙어 있다 |
+| 목록 | 제목, 카드 첫 줄의 그림                    | 헤더가 위에 붙어 있다                           |
+| 상세 | 이름, 말풍선, 칸 탭, 언어 버튼             | 헤더가 위에 붙어 있다                           |
 
-메인 슬라이드는 높이 560px, 상세 캐릭터 그림은 높이 420px이다. 두 크기 모두 줄이지 않아도 위 표의 것이 보인다.
+메인 슬라이드는 높이 560px, 상세의 agent.md 파일은 높이 860px이고 파일 안에서 스크롤한다.
 
 창 폭이 1400px 이하면 메인 슬라이드 3장의 글과 agent.md 칸을 양옆에서 96px씩 띄운다. 좌우 화살표가 글을 가리지 않게 하려는 것이다.
 
-창 폭이 1000px 이하면 헤더의 구역 메뉴를 둘째 줄로 내리고, 넘치면 옆으로 밀어서 본다. 헤더가 높아지므로 구역은 위에서 140px 띄워 멈춘다. (보통은 104px)
+목록은 폭 1100px 이하에서 한 줄에 2장, 560px 이하에서 1장이다. 상세는 폭 1000px 이하에서 캐릭터 카드와 파일을 위아래로 쌓는다.
+
+메인의 구역은 위에서 104px 띄워 멈춘다. 좁은 화면용 헤더 배치는 아직 없다.
 
 메뉴와 TOP 버튼을 누르면 부드럽게 이동한다. 컴퓨터에서 "움직임 줄이기"를 켜면 부드러운 이동, 슬라이드 전환과 카드 움직임, 슬라이드 자동 넘김을 끈다.
 
@@ -113,23 +115,31 @@ TOP 버튼은 푸터 위에서 멈춘다.
 
 ## 5. 컴포넌트
 
-| ID   | 이름            | 파일                                   | 쓰는 화면        | 담당   |
-| ---- | --------------- | -------------------------------------- | ---------------- | ------ |
-| C_01 | Header          | `src/components/header.jsx`            | 전체             | 유휘경 |
-| C_03 | Footer          | `src/components/footer.jsx`            | 전체             | 유휘경 |
-| C_04 | CharacterCard   | `src/components/character-card.jsx`    | 메인, 목록       | 김현근 |
-| C_12 | GuideBubble     | `src/components/guide-bubble.jsx`      | 상세             | 한석규 |
-| C_13 | TopButton       | `src/components/top-button.jsx`        | 메인, 상세       | 유휘경 |
-| C_14 | HeroSlider      | `src/components/hero-slider.jsx`       | 메인             | 유휘경 |
-| C_15 | HeroSlideAgents | `src/components/hero-slide-agents.jsx` | 메인             | 유휘경 |
-| C_16 | HeroSlideIntro  | `src/components/hero-slide-intro.jsx`  | 메인             | 유휘경 |
-| C_17 | HeroSlideDiff   | `src/components/hero-slide-diff.jsx`   | 메인             | 유휘경 |
-| C_18 | FaqItem         | `src/components/faq-item.jsx`          | 메인             | 유휘경 |
-| C_19 | Landscape       | `src/components/landscape.jsx`         | 메인, 목록, 상세 | 유휘경 |
-| C_20 | CharacterDetail | `src/components/character-detail.jsx`  | 상세             | 한석규 |
-| C_21 | AgentReader     | `src/components/agent-reader.jsx`      | 상세             | 한석규 |
-| C_22 | AgentText       | `src/components/agent-text.jsx`        | 상세             | 한석규 |
-| C_23 | ScrollManager   | `src/components/scroll-manager.jsx`    | 전체 (화면 없음) | 한석규 |
+| ID   | 이름            | 파일 (`src/components/`) | 쓰는 화면        | 담당           |
+| ---- | --------------- | ------------------------ | ---------------- | -------------- |
+| C_01 | Header          | `Header.jsx`             | 전체             | 유휘경         |
+| C_03 | Footer          | `Footer.jsx`             | 전체             | 유휘경         |
+| C_04 | CharacterCard   | `Character-card.jsx`     | 메인, 목록       | 김현근         |
+| C_13 | TopButton       | `Top-button.jsx`         | 메인             | 유휘경         |
+| C_14 | HeroSlider      | `Hero-slider.jsx`        | 메인             | 유휘경         |
+| C_15 | HeroSlideAgents | `Hero-slide-agents.jsx`  | 메인             | 유휘경         |
+| C_16 | HeroSlideIntro  | `Hero-slide-intro.jsx`   | 메인             | 유휘경         |
+| C_17 | HeroSlideDiff   | `Hero-slide-diff.jsx`    | 메인             | 유휘경         |
+| C_18 | FaqItem         | `Faq-item.jsx`           | 메인             | 유휘경         |
+| C_19 | Landscape       | `Landscape.jsx`          | 메인, 목록, 상세 | 유휘경         |
+| C_23 | ScrollManager   | `Scroll-manager.jsx`     | 전체 (화면 없음) | 한석규         |
+| C_24 | ItemDetail      | `Item-detail.jsx`        | 상세             | 박태희         |
+| C_25 | ItemPath        | `Item-path.jsx`          | 상세             | 박태희         |
+| C_26 | ItemCard        | `Item-card.jsx`          | 상세             | 박태희         |
+| C_27 | SpeechBubble    | `Speech-bubble.jsx`      | 상세             | 박태희         |
+| C_28 | NicknamePicker  | `Nickname-picker.jsx`    | 상세             | 박태희         |
+| C_29 | AgentFile       | `Agent-file.jsx`         | 상세             | 박태희         |
+| C_30 | AgentSection    | `Agent-section.jsx`      | 상세             | 박태희         |
+| C_31 | SectionTools    | `Section-tools.jsx`      | 상세             | 박태희         |
+| C_32 | SectionEditor   | `Section-editor.jsx`     | 상세             | 박태희         |
+| C_33 | CopyDialog      | `Copy-dialog.jsx`        | 상세             | 박태희         |
+
+C_12 GuideBubble, C_20 CharacterDetail, C_21 AgentReader, C_22 AgentText는 새 상세 화면으로 바꾸면서 없어졌다. 지운 번호는 다시 쓰지 않는다.
 
 공통 클래스는 `src/index.css`에 있다.
 
@@ -153,3 +163,4 @@ TOP 버튼은 푸터 위에서 멈춘다.
 | 0.6  | 2026-12-23 | 화면 크기 기준                                | 헤더 구역 메뉴가 좁은 화면에서 둘째 줄로 내려가는 규칙을 넣음                                                             |
 | 0.7  | 2026-12-23 | 색, 글자, 모서리                              | 확정 와이어프레임과 캔버스 "기초" 보드의 값에 맞춤                                                                        |
 | 0.8  | 2026-12-23 | 색, 배경 꾸밈, 글자, 화면 크기 기준, 컴포넌트 | 최종 코드에 맞춤. 배경을 연한 하늘색으로 바꾸고 `--color-sky` 추가, 풀밭 배경 규칙과 공통 클래스 추가, 컴포넌트 목록 보완 |
+| 0.9  | 2026-12-28 | 화면 크기 기준, 컴포넌트                      | 배포한 코드에 맞춤. 상세 컴포넌트 10개를 넣고, 없어진 컴포넌트와 헤더 둘째 줄 규칙을 뺌 |
