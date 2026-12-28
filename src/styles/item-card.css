@@ -1,0 +1,96 @@
+/* item-card.css */
+
+.item-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 742px;
+    padding: var(--space-3);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--color-panel);
+}
+
+.item-card__picture {
+    position: relative;
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    padding: 34px var(--space-3) 32px;
+    border-radius: var(--radius-button);
+}
+
+.item-card__picture--1 {
+    background: var(--color-character-1);
+}
+
+.item-card__picture--2 {
+    background: var(--color-character-2);
+}
+
+.item-card__picture--3 {
+    background: var(--color-character-3);
+}
+
+.item-card__picture--4 {
+    background: var(--color-character-4);
+}
+
+.item-card__picture--5 {
+    background: var(--color-character-5);
+}
+
+.item-card__picture--6 {
+    background: var(--color-character-6);
+}
+
+.item-card__picture--7 {
+    background: var(--color-character-7);
+}
+
+.item-card__image {
+    margin-top: auto;
+}
+
+.item-card__next {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-main);
+    color: var(--color-panel);
+}
+
+.item-card__next:hover {
+    background: var(--color-main-hover);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .item-card__image {
+        animation: item-card-hop 0.4s ease-out;
+    }
+}
+
+@keyframes item-card-hop {
+    40% {
+        transform: translateY(-10px);
+    }
+}
+
+/* 카드가 파일 아래로 내려가면 높이를 내용에 맞춥니다. */
+@media (max-width: 1000px) {
+    .item-card {
+        min-height: 0;
+    }
+
+    .item-card__image {
+        margin-top: 28px;
+    }
+}

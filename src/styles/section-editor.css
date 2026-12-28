@@ -1,0 +1,42 @@
+/* section-editor.css */
+
+.section-editor__text {
+    display: block;
+    width: 100%;
+    margin-top: 6px;
+    padding: var(--space-3) 14px;
+    border: 2px solid var(--color-main);
+    border-radius: var(--radius-button);
+    background: var(--color-panel);
+    color: var(--color-text);
+    font: 400 var(--font-large) / 1.7 var(--font-family);
+    resize: vertical;
+}
+
+.section-editor__text:focus-visible {
+    outline: 3px solid var(--color-point);
+    outline-offset: 2px;
+}
+
+.section-editor__buttons {
+    display: flex;
+    gap: var(--space-2);
+    margin-top: 10px;
+}
+
+.section-editor__button {
+    min-height: 40px;
+    padding: 0 18px;
+    border: 1px solid var(--color-muted);
+    border-radius: var(--radius-button);
+    background: var(--color-panel);
+    color: var(--color-text);
+    font-size: var(--font-body);
+    font-weight: 700;
+}
+
+.section-editor__button--save {
+    border-color: var(--color-main);
+    background: var(--color-main);
+    color: var(--color-panel);
+}
