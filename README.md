@@ -2,40 +2,58 @@
 
 agent.md의 구조를 학습하며 내게 필요한 에이전트를 디자인할 수 있는 플랫폼
 
+> **agent.md**는 AI에게 주는 설명서입니다. AI가 누구인지, 어떻게 말할지, 무엇을 하고 하지 말지를 적습니다.
+
 - **차별점:** 긴 agent.md를 5칸(역할·말투·할 일·규칙·금지)으로 나눠 보여 주고, 칸을 누르면 캐릭터가 말풍선으로 설명합니다. 내 호칭을 입력하면 agent.md에도 바로 들어갑니다.
 - **기획 배경:** 남들은 잘 쓰는데 내 AI는 기대만큼 일을 못 할 때가 있습니다. 그 이유가 agent.md에 있다는 것과 고치는 법을 쉽게 알려 주고 싶었습니다.
 
-**배포주소:** (23일 첫 배포 후)
+**배포주소:** https://character-market-frontend.vercel.app
 
-**메인화면:** (화면을 만든 뒤 캡처 넣기)
-
-> 2026-12-22 기준, 기획을 마치고 개발을 준비하는 단계입니다. 아래 기능과 구조는 만들 계획입니다.
+**메인화면:** (캡처 넣을 자리: 메인, 목록, 상세)
 
 ## 본인이 프로젝트에서 맡은일
 
-- **박태희:** 기획과 총괄. 기획 확정본, 요구사항, 화면설계서, 캐릭터 7명의 agent.md, 데이터 최종 확인, README
-- **한석규:** 개발 환경, 페이지 연결(라우팅), 상세페이지(가이드 말풍선, 호칭 입력, 복사하기), Vercel 배포
-- **유휘경:** 메인 페이지, Header, Footer, TOP 버튼, 색과 공통 스타일
-- **김현근:** 캐릭터 카드 컴포넌트(메인과 목록에서 함께 사용), 캐릭터 7명 데이터 파일(`items.js`), 목록 페이지(카드 7개와 준비 중 카드, 카드 배치와 마우스 효과), 빌드 확인
+- **박태희:** 기획과 총괄, 캐릭터 7명의 agent.md, 메인 화면, 문서, 발표 자료
+- **한석규:** 개발 환경, 페이지 연결(라우팅), 상세 화면, 목록 코드 정리(리팩터링), Vercel 배포
+- **유휘경:** Header, Footer, 풀밭 그림, TOP 버튼, 색과 공통 스타일
+- **김현근:** 목록 화면, 캐릭터 데이터
 
 ## 주요기능
 
-- **메인:** 슬라이드 3장(저절로 넘어감), 추천 캐릭터 3명(랜덤), 세 단계 안내, 같은 질문 대답 비교, agent.md 5칸 안내, 자주 묻는 질문. 위쪽 메뉴를 누르면 그 구역으로 내려감
-- **목록:** 캐릭터 카드 7개, 준비 중(Soon) 카드 1개
-- **상세:** 캐릭터 소개와 복사 버튼, agent.md 칸 메뉴(전체 보기 + 5칸), 말풍선, 내 호칭 입력
-- **없는 주소:** 안내 문구와 목록으로 가는 버튼
+### 메인 `/`
 
-필수 기능이 끝나면 주사위로 이름·성격·호칭 뽑기와 카드 등급에 도전합니다.
+위에서부터 아래 순서로 보입니다. 헤더 메뉴를 누르면 그 구역으로 내려갑니다.
+
+1. **슬라이드 3장:** agent.md를 바꾸기 전과 뒤, 사이트 소개, 달라진 두 줄
+2. **세 단계:** 고르기 → 읽기 → 복사해서 붙여넣기
+3. **추천 캐릭터:** 7명 중 3명
+4. **대답 비교:** 같은 질문에 기본 AI와 캐릭터가 한 대답
+5. **agent.md 5칸:** 칸마다 무슨 뜻인지, 빼먹으면 어떻게 되는지
+6. **자주 묻는 질문**
+
+### 목록 `/items`
+
+- 캐릭터 카드 7개를 보여 주고, 누르면 상세로 갑니다.
+- 마지막 `나만의 캐릭터 만들기` 카드는 준비 중(Soon)이라 눌러도 이동하지 않습니다.
+
+### 상세 `/items/:id`
+
+- **칸별로 읽기:** 5칸을 하나씩 보거나, `전체 보기`로 예시까지 이어서 봅니다.
+- **말풍선 설명:** 칸을 누르면 캐릭터가 그 칸을 설명합니다.
+- **내 호칭 입력:** 10글자까지 쓸 수 있고, 말풍선과 agent.md에 바로 들어갑니다.
+- **복사하기:** agent.md 앞에 AI에게 하는 부탁 문장이 함께 복사됩니다. AI 채팅창에 붙여넣기만 하면 됩니다.
+- **없는 캐릭터 안내:** `/items/999`처럼 없는 번호로 들어오면 안내 문구와 목록으로 가는 링크를 보여 줍니다.
 
 ## 기술스택
 
 | 기술 | 쓰는 이유 |
 | --- | --- |
-| React | 같은 모양의 캐릭터 카드를 컴포넌트 하나로 재사용 |
-| React Router (설치 예정) | 페이지마다 주소를 나눠, 상세페이지를 주소로 바로 열기 |
-| Vite | 개발 서버 실행과 빌드 |
-| CSS | 색과 간격을 `src/index.css` 한 곳에서 관리 |
-| Vercel (배포 예정) | GitHub와 연결해 배포 |
+| React 19 | 헤더, 푸터, 카드처럼 되풀이되는 화면을 컴포넌트로 나눔 |
+| React Router 7 | 페이지마다 주소를 나눠, 상세 화면을 주소로 바로 열기 |
+| Vite 8 | 개발 서버 실행과 빌드 |
+| CSS | 공통 색과 스타일은 `src/index.css`, 화면별 스타일은 `src/styles/`에서 관리 |
+| ESLint | 코드에서 실수할 만한 곳을 미리 찾기 |
+| Vercel | 만든 사이트를 인터넷에 배포 |
 
 ## 팀원
 
@@ -43,46 +61,83 @@ agent.md의 구조를 학습하며 내게 필요한 에이전트를 디자인할
 
 | 이름 | 역할 | 맡은 부분 |
 | --- | --- | --- |
-| 박태희 | 기획 · 총괄 | 기획서, 요구사항, 화면설계서, agent.md, 데이터 최종 확인, README, 발표 자료 |
-| 한석규 | 개발 환경 · 라우팅 · 기능 · 배포 | 라우트 연결, 상세페이지, GuideBubble, 호칭 입력, 복사하기, Vercel 배포 |
-| 유휘경 | 컴포넌트 · 스타일링 | 메인 페이지, Header, Footer, TopButton, 색과 공통 스타일(`index.css`) |
-| 김현근 | 카드 컴포넌트 · 데이터 · 목록 화면 | CharacterCard, `items.js`, 목록 페이지, 준비 중(Soon) 카드, 빌드 확인 |
-
-QA와 발표는 모두 함께 합니다.
+| 박태희 | 기획 · 총괄 | 기획 문서, agent.md 7개, `Home-page.jsx`와 메인 구역 컴포넌트, README, 발표 자료 |
+| 한석규 | 개발 환경 · 라우팅 · 배포 | `App.jsx`, `Item.jsx`, `utils/item.js`, `List.jsx` 리팩터링, Vercel 배포 |
+| 유휘경 | 공통 컴포넌트 · 스타일 | `Header.jsx`, `Footer.jsx`, `Landscape.jsx`, `Top-button.jsx`, `index.css` |
+| 김현근 | 목록 화면 · 데이터 | `List.jsx`, `items.js` |
 
 ## 컴포넌트 구조
 
 ```text
-App (라우트 설정)
+App                              주소와 페이지 연결
+├── ScrollManager                페이지를 옮기면 맨 위로, 메뉴를 누르면 그 구역으로 이동
 ├── Header
-├── HomePage          /
-│   ├── CharacterCard × 3
+├── HomePage                     /
+│   ├── HeroSlider               슬라이드
+│   │   ├── HeroSlideAgents
+│   │   ├── HeroSlideIntro
+│   │   └── HeroSlideDiff
+│   ├── StepsSection             세 단계
+│   ├── RecommendSection         추천 캐릭터
+│   │   └── CharacterCard × 3
+│   ├── CompareSection           대답 비교
+│   ├── GuideSection             agent.md 5칸
+│   ├── FaqSection               자주 묻는 질문
+│   │   └── FaqItem
+│   ├── Landscape                풀밭 그림
 │   └── TopButton
-├── ListPage          /items
-│   └── CharacterCard × 7
-├── DetailPage        /items/:id
-│   ├── GuideBubble
-│   └── TopButton
+├── List                         /items
+├── Item                         /items/:id
 └── Footer
 ```
 
 ## 📁 폴더 구조
 
 ```text
-src/
-├── components/   공통 컴포넌트 (Header, Footer, CharacterCard, GuideBubble, TopButton)
-├── pages/        페이지 (HomePage, ListPage, DetailPage)
-├── data/         캐릭터 7명 데이터 (items.js), 주사위 데이터 (도전)
-├── App.jsx       라우트 설정
-└── index.css     공통 스타일
-docs/             산출물
+character-market/
+├── docs/                        기획부터 설계까지의 문서
+├── src/
+│   ├── assets/images/           캐릭터와 배경 그림
+│   ├── components/
+│   │   ├── Header.jsx
+│   │   ├── Footer.jsx
+│   │   ├── Landscape.jsx
+│   │   ├── Scroll-manager.jsx
+│   │   ├── Top-button.jsx
+│   │   ├── Character-card.jsx
+│   │   ├── Hero-slider.jsx
+│   │   ├── Hero-slide-agents.jsx
+│   │   ├── Hero-slide-intro.jsx
+│   │   ├── Hero-slide-diff.jsx
+│   │   ├── Steps-section.jsx
+│   │   ├── Recommend-section.jsx
+│   │   ├── Compare-section.jsx
+│   │   ├── Guide-section.jsx
+│   │   ├── Faq-section.jsx
+│   │   └── Faq-item.jsx
+│   ├── data/
+│   │   ├── items.js             캐릭터 7명 데이터
+│   │   └── home.js              메인 화면에 넣는 글
+│   ├── pages/
+│   │   ├── Home-page.jsx        메인
+│   │   ├── List.jsx             목록
+│   │   └── Item.jsx             상세
+│   ├── styles/                  컴포넌트와 화면별 CSS
+│   ├── utils/item.js            호칭 넣기, 복사할 글 만들기 등 상세 화면에서 쓰는 함수
+│   ├── App.jsx                  주소와 페이지 연결
+│   ├── App.css
+│   ├── index.css                색과 공통 스타일
+│   └── main.jsx                 시작 파일
+├── index.html
+├── package.json
+└── vercel.json                  새로고침 404를 막는 배포 설정
 ```
 
-캐릭터 7명의 내용은 `src/data/items.js` 한 곳에 적고, 목록과 상세가 함께 씁니다.
+캐릭터 7명의 내용은 `src/data/items.js` 한 곳에 적고, 여러 화면이 함께 씁니다.
 
 ## 실행방법
 
-Node.js 20.19 이상이 필요합니다. (21 버전은 제외, 22 버전은 22.12 이상)
+Node.js 20.19 이상이 필요합니다. (21 버전은 제외, 22 버전은 22.13 이상, 23 버전은 제외)
 
 ```bash
 git clone https://github.com/lazrena/character-market.git
@@ -93,9 +148,14 @@ npm run dev
 
 터미널에 나온 주소(보통 `http://localhost:5173`)를 브라우저에서 엽니다.
 
-## 산출물
+| 명령어 | 하는 일 |
+| --- | --- |
+| `npm run dev` | 개발 서버 실행 |
+| `npm run build` | 배포용 파일 만들기 (`dist/`) |
+| `npm run preview` | 빌드한 결과를 내 컴퓨터에서 확인 |
+| `npm run lint` | 코드 검사 |
 
-기획부터 설계까지의 문서를 이 저장소의 `docs/` 폴더에 함께 제출합니다.
+## 산출물
 
 | 산출물 | 내용 |
 | --- | --- |
@@ -105,7 +165,7 @@ npm run dev
 | [정보구조도](./docs/02-information-architecture.md) | 페이지 구조와 이동 흐름 |
 | [요구사항 정의서](./docs/03-requirements.md) | 필수 기능과 완료 기준 |
 | 화면설계서 | [메인](./docs/screens/SCR_MAIN.md) · [목록](./docs/screens/SCR_LIST.md) · [상세](./docs/screens/SCR_DETAIL.md) |
-| [데이터 정의서](./docs/04-data-spec.md) | 화면에 넣을 내용과 주사위 데이터 |
+| [데이터 정의서](./docs/04-data-spec.md) | 화면에 넣을 내용과 데이터 모양 |
 | [디자인 시스템](./docs/05-design-system.md) | 색, 글자, 간격, 컴포넌트 |
 | [캐릭터 agent.md](./docs/md/README.md) | 캐릭터 7명의 agent.md와 [화면에 넣을 글](./docs/md/site-content.md) |
 | [코드 약속](./docs/code-convention.md) | 이름 짓기와 코드 작성 규칙 |
@@ -113,10 +173,41 @@ npm run dev
 
 ## 트러블슈팅
 
-개발하면서 실제로 겪은 문제를 아래 형식으로 적습니다.
+### 1. 내 컴퓨터에서는 되는데 Vercel 배포만 실패
 
-### 1. (문제 이름)
+- **증상:** 리팩터링을 합친 뒤 Vercel 배포가 실패했습니다. 윈도우에서는 빌드가 잘 됐습니다.
+- **원인:** 코드는 `./components/Footer.jsx`를 부르는데 git에는 `footer.jsx`로 올라가 있었습니다. 윈도우는 파일 이름의 대소문자를 구분하지 않지만, Vercel(리눅스)은 구분합니다. 윈도우의 git은 대소문자만 바꾼 것을 알아채지 못해 그대로 지나갔습니다.
+- **해결:** `git mv`로 임시 이름을 한 번 거쳐 파일 7개의 이름을 코드와 똑같이 맞췄습니다. ([PR #24](https://github.com/lazrena/character-market/pull/24))
 
-- **증상:**
-- **원인:**
-- **해결:**
+### 2. 상세 화면에서 새로고침하면 404
+
+- **증상:** 배포한 사이트의 `/items/5`에서 새로고침하면 404가 나왔습니다.
+- **원인:** 우리 사이트는 HTML 파일이 하나뿐인 SPA(한 페이지 안에서 화면만 바꾸는 방식)입니다. 서버는 `/items/5`라는 파일을 찾다가 없어서 404를 보냈습니다.
+- **해결:** 어떤 주소로 들어와도 첫 페이지를 열도록 `vercel.json`에 `rewrites` 설정을 넣었습니다. 그다음은 React Router가 주소에 맞는 화면을 보여 줍니다.
+
+### 3. 복사해도 동작하지 않는 기능이 agent.md에 있음
+
+- **증상:** `최 맥컬리스터`의 agent.md에는 다른 AI에 붙여넣으면 동작하지 않는 기능이 들어 있었습니다.
+- **원인:** `items.js`에 넣은 글이 운동 기록 기능이 있는 앱 전용 원본이었습니다.
+- **해결:** 채팅만으로 쓸 수 있게 5칸에 맞춰 다시 쓴 [웹용 글](./docs/md/mcallister-web-ko.md)로 바꿨습니다.
+
+## 레퍼런스 출처
+
+참고한 자료의 주소와 라이선스는 아래 문서에 있습니다.
+
+| 문서 | 내용 |
+| --- | --- |
+| [레퍼런스 agent.md](./docs/07-agent-references.md) | 구조를 참고한 저장소와 고른 기준 (예전 캐릭터 기준) |
+| [agent.md 번역 모음](./docs/data-draft/agents-ko/README.md) | 한국어로 옮겨 본 agent.md 7개의 원문 주소와 라이선스 |
+| [3회차 회의록](./docs/회의록/20261216-회의록-3회차.md) | 화면 구조를 참고한 서비스 |
+
+## 앞으로 할 일
+
+아래 기능은 **아직 만들지 않았습니다.**
+
+- [ ] 모바일 화면
+- [ ] 내 페르 만들기 (나만의 캐릭터)
+- [ ] 찜하기
+- [ ] agent.md 한/영 비교
+- [ ] 스킬 골라 함께 복사하기
+- [ ] 처음 온 사람을 위한 안내 팝업
