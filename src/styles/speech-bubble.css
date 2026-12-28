@@ -1,0 +1,90 @@
+/* speech-bubble.css */
+
+/* 칸마다 글 길이가 달라도 그림이 움직이지 않게 높이를 정해 둡니다. */
+.speech-bubble {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 262px;
+    padding: 40px 20px 26px;
+}
+
+/* 캐릭터처럼 모서리를 도트로 둥글린 그림을 늘려서 씁니다. */
+.speech-bubble::before,
+.speech-bubble__label::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border-style: solid;
+    content: "";
+}
+
+.speech-bubble::before {
+    border-width: 40px;
+    border-image: url("../assets/images/bubble.svg") 40 fill stretch;
+}
+
+.speech-bubble::after {
+    position: absolute;
+    bottom: -16px;
+    left: 50%;
+    width: 35px;
+    height: 20px;
+    margin-left: -17px;
+    background: url("../assets/images/bubble-tail.svg") center / 100% 100%
+        no-repeat;
+    content: "";
+}
+
+.speech-bubble__label {
+    position: absolute;
+    top: -16px;
+    right: 18px;
+    isolation: isolate;
+    padding: 6px 18px;
+    font-size: var(--font-large);
+    font-weight: 900;
+    line-height: 24px;
+}
+
+.speech-bubble__label::before {
+    border-width: 16px;
+    border-image: url("../assets/images/bubble-label.svg") 16 fill stretch;
+}
+
+.speech-bubble__title {
+    font-size: var(--font-name);
+    font-weight: 900;
+    line-height: 1.45;
+    white-space: pre-line;
+}
+
+.speech-bubble__description {
+    margin-top: 10px;
+    font-size: var(--font-lead);
+    font-weight: 500;
+    line-height: 1.55;
+    text-wrap: balance;
+}
+
+.speech-bubble__copy {
+    width: 100%;
+    min-height: 46px;
+    margin-top: var(--space-3);
+    border: 0;
+    border-radius: var(--radius-button);
+    background: var(--color-main);
+    color: var(--color-panel);
+    font-size: var(--font-body);
+    font-weight: 700;
+}
+
+.speech-bubble__copy:hover {
+    background: var(--color-main-hover);
+}
+
+@media (max-width: 1000px) {
+    .speech-bubble {
+        min-height: 0;
+    }
+}

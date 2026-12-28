@@ -58,7 +58,7 @@
     margin-top: 28px;
 }
 
-/* 파일 아래: 호칭 색 설명, 복사 */
+/* 파일 아래: 강조 색 설명, 복사 */
 .item__legend {
     display: flex;
     align-items: center;
@@ -68,6 +68,7 @@
 }
 
 .item__legend::before {
+    flex: none;
     width: 18px;
     height: 18px;
     border: 1px solid var(--color-point);

@@ -1,6 +1,9 @@
 /* item-card.css */
 
 .item-card {
+    display: flex;
+    flex-direction: column;
+    min-height: 742px;
     padding: var(--space-3);
     border: 1px solid var(--color-line);
     border-radius: var(--radius-card);
@@ -8,11 +11,12 @@
 }
 
 .item-card__picture {
+    position: relative;
     display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    height: 300px;
-    padding-bottom: 28px;
+    flex: 1;
+    flex-direction: column;
+    align-items: center;
+    padding: 34px var(--space-3) 32px;
     border-radius: var(--radius-button);
 }
 
@@ -44,55 +48,49 @@
     background: var(--color-character-7);
 }
 
-/* 칸마다 글 길이가 달라도 아래 입력칸이 움직이지 않게 높이를 정해 둡니다. */
-.item-card__bubble {
-    min-height: 104px;
-    margin-top: var(--space-3);
-    padding: var(--space-3) var(--space-4);
-    border-radius: var(--radius-button);
-    background: var(--color-surface);
+.item-card__image {
+    margin-top: auto;
 }
 
-.item-card__guide {
-    font-size: var(--font-large);
-    font-weight: 700;
-    line-height: 1.5;
+.item-card__next {
+    position: absolute;
+    right: 14px;
+    bottom: 14px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--color-main);
+    color: var(--color-panel);
 }
 
-.item-card__sub-guide {
-    margin-top: 2px;
-    color: var(--color-muted);
-    font-size: var(--font-label);
+.item-card__next:hover {
+    background: var(--color-main-hover);
 }
 
-.item-card__nickname {
-    padding: var(--space-4) var(--space-1) var(--space-1);
+@media (prefers-reduced-motion: no-preference) {
+    .item-card__image {
+        animation: item-card-hop 0.4s ease-out;
+    }
 }
 
-.item-card__label {
-    font-weight: 700;
+@keyframes item-card-hop {
+    40% {
+        transform: translateY(-10px);
+    }
 }
 
-.item-card__input {
-    width: 100%;
-    min-height: 48px;
-    margin-top: var(--space-2);
-    padding: 0 var(--space-3);
-    border: 1px solid var(--color-muted);
-    border-radius: var(--radius-button);
-    background: var(--color-panel);
-    color: var(--color-text);
-    font-size: var(--font-body);
-    font-weight: 700;
-}
-
-@media (max-width: 760px) {
-    .item-card__picture {
-        height: 200px;
-        padding-bottom: 0;
+/* 카드가 파일 아래로 내려가면 높이를 내용에 맞춥니다. */
+@media (max-width: 1000px) {
+    .item-card {
+        min-height: 0;
     }
 
-    .item-card__bubble {
-        min-height: 0;
+    .item-card__image {
+        margin-top: 28px;
     }
 }

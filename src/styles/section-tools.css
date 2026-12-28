@@ -1,0 +1,118 @@
+/* section-tools.css */
+
+.section-tools {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+}
+
+.section-tools__button {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 40px;
+    height: 40px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-button);
+    background: none;
+    color: var(--color-muted);
+}
+
+.section-tools__button:hover {
+    background: var(--color-bubble);
+    color: var(--color-main);
+}
+
+/* 파일 칸의 overflow에 잘리지 않게 초점 테두리를 안쪽에 그립니다. */
+.section-tools__button:focus-visible {
+    outline-offset: -3px;
+}
+
+.section-tools__roll {
+    position: relative;
+}
+
+/* 주사위 안내: 말풍선 이름표와 같은 도트 그림을 씁니다.
+   첫 칸 위쪽은 잘리므로 주사위 아래에 띄웁니다. */
+.section-tools__tip {
+    position: absolute;
+    z-index: 1;
+    top: calc(100% + 12px);
+    right: -8px;
+    isolation: isolate;
+    visibility: hidden;
+    padding: 10px 18px;
+    opacity: 0;
+    font-size: var(--font-label);
+    font-weight: 700;
+    line-height: 1.5;
+    text-align: center;
+    white-space: pre;
+    pointer-events: none;
+}
+
+.section-tools__tip::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    border: 16px solid;
+    border-image: url("../assets/images/bubble-label.svg") 16 fill stretch;
+    content: "";
+}
+
+.section-tools__tip::after {
+    position: absolute;
+    top: -12px;
+    right: 14px;
+    width: 28px;
+    height: 16px;
+    background: url("../assets/images/tip-tail.svg") center / 100% 100%
+        no-repeat;
+    content: "";
+}
+
+.section-tools__button--roll:hover + .section-tools__tip,
+.section-tools__button--roll:focus-visible + .section-tools__tip {
+    visibility: visible;
+    opacity: 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .section-tools__icon {
+        transition: transform 0.2s ease-out;
+    }
+
+    .section-tools__button:active .section-tools__icon {
+        transform: rotate(-20deg);
+    }
+
+    .section-tools__button--roll:hover .section-tools__icon {
+        animation: section-tools-shake 0.4s ease-out;
+    }
+
+    .section-tools__button--roll:hover + .section-tools__tip,
+    .section-tools__button--roll:focus-visible + .section-tools__tip {
+        animation: section-tools-pop 0.25s ease-out;
+    }
+}
+
+@keyframes section-tools-shake {
+    25% {
+        transform: rotate(-16deg);
+    }
+
+    60% {
+        transform: rotate(12deg);
+    }
+}
+
+@keyframes section-tools-pop {
+    0% {
+        transform: translateY(-6px) scale(0.92);
+    }
+
+    60% {
+        transform: translateY(2px) scale(1.02);
+    }
+}

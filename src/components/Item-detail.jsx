@@ -1,119 +1,115 @@
 // Item-detail.jsx
-import { useLayoutEffect, useRef, useState } from "react";
-import { Link } from "react-router-dom";
+import { useState } from "react";
 import AgentFile from "./Agent-file";
+import CopyDialog from "./Copy-dialog";
 import ItemCard from "./Item-card";
+import ItemPath from "./Item-path";
 import { detailText, languageList } from "../data/detail";
+import { voices } from "../data/voices";
+import { useAgentEdit } from "../hooks/use-agent-edit";
+import { useCopy } from "../hooks/use-copy";
+import { useFileScroll } from "../hooks/use-file-scroll";
 import {
-  JUMP_LOCK_MS,
-  findActiveIndex,
-  scrollToSection,
-} from "../utils/detail-scroll";
-import {
-  COPIED_MS,
-  DEFAULT_NICKNAME,
-  MAX_NICKNAME_LENGTH,
-  TONE_SECTION,
   buildCopyText,
+  buildMarkdown,
   buildSectionList,
-} from "../utils/item";
-
-const COPY_MESSAGE = {
-  copied: detailText.copyDone,
-  failed: detailText.copyFailed,
-};
+} from "../utils/agent-file";
+import { MAX_NICKNAME_LENGTH, TONE_SECTION } from "../utils/item";
 
 export default function ItemDetail({ item }) {
-  const [activeIndex, setActiveIndex] = useState(0);
+  const [isLastStep, setIsLastStep] = useState(false);
   const [language, setLanguage] = useState(languageList[0].code);
   const [nickname, setNickname] = useState("");
-  const [copyState, setCopyState] = useState("ready");
+  // 방금 바뀐 곳. count가 올라가면 같은 곳이 또 바뀌어도 다시 반짝입니다.
+  const [change, setChange] = useState({ target: "", index: 0, count: 0 });
 
-  const fileBodyRef = useRef(null);
-  const lockUntilRef = useRef(0);
-  const activeIndexRef = useRef(0);
+  // 아무것도 적지 않으면 캐릭터가 원래 부르는 호칭을 씁니다.
+  const callName = nickname.trim() || item.nicknameList[0];
+  const editor = useAgentEdit(item, callName, language);
+  const copy = useCopy();
+  const { activeIndex, fileBodyRef, showSection, jumpToSection, handleScroll } =
+    useFileScroll({ language, change, onSectionChange: handleSectionChange });
 
-  const callName = nickname.trim() || DEFAULT_NICKNAME;
-  const sectionList = buildSectionList(item, callName, language);
-  const copyText = buildCopyText(item, callName, language);
-  const { copyLabel } = languageList.find(({ code }) => code === language);
+  const isKorean = language === "ko";
+  const sectionList = buildSectionList(item, editor.edit, callName, language);
+  // 고치는 중인 칸은 저장하기 전이라도 보이는 대로 복사합니다.
+  const copySectionList = sectionList.map((section) =>
+    section.name === editor.editingName
+      ? { ...section, plainText: editor.draft }
+      : section,
+  );
+  const koreanTitle = editor.edit.rolledName || item.name;
+  const text = buildCopyText(
+    buildMarkdown(isKorean ? koreanTitle : item.nameEn, copySectionList),
+    callName,
+  );
 
-  function showSection(index) {
-    activeIndexRef.current = index;
-    setActiveIndex(index);
+  const activeSection = sectionList[activeIndex];
+  const isEnd = isLastStep || copy.hasCopied || copy.failCount > 0;
+
+  function getVoiceName() {
+    if (copy.hasCopied) return "copied";
+    if (copy.hasFailedAgain) return "failedAgain";
+    if (copy.failCount > 0) return "failed";
+    return isLastStep ? "last" : activeSection.name;
   }
 
-  function jumpToSection(index, behavior = "smooth") {
-    lockUntilRef.current = Date.now() + JUMP_LOCK_MS;
-    scrollToSection(fileBodyRef.current, index, behavior);
-    showSection(index);
+  function getCopyLabel() {
+    if (copy.isLabelCopied) return detailText.copied;
+    if (copy.failCount > 0) return detailText.copyAgain;
+    return languageList.find(({ code }) => code === language).copyLabel;
   }
 
-  // 언어마다 글 길이가 달라서, 바꾼 뒤에도 읽던 칸이 그대로 보이게 자리를 다시 맞춥니다.
-  useLayoutEffect(() => {
-    lockUntilRef.current = Date.now() + JUMP_LOCK_MS;
-    scrollToSection(fileBodyRef.current, activeIndexRef.current, "instant");
-  }, [language]);
-
-  function handleFileScroll() {
-    // 탭을 눌러 내려가는 동안 지나치는 칸마다 탭이 바뀌지 않게 막습니다.
-    if (Date.now() < lockUntilRef.current) return;
-    showSection(findActiveIndex(fileBodyRef.current));
+  function handleSectionChange() {
+    setIsLastStep(false);
+    copy.resetCopy();
   }
 
   function handleLanguageChange(nextLanguage) {
+    editor.saveEditor();
     setLanguage(nextLanguage);
-    setCopyState("ready");
+    copy.resetCopy();
   }
 
   // 호칭이 실제로 들어가는 말투 칸을 보여 줘야 무엇이 바뀌는지 알 수 있습니다.
-  function handleNicknameChange(event) {
+  function handleNicknameChange(nextNickname) {
+    const index = sectionList.findIndex(({ name }) => name === TONE_SECTION);
+    editor.saveEditor();
     setNickname(
-      event.target.value.replace(/["\n]/g, "").slice(0, MAX_NICKNAME_LENGTH),
+      nextNickname.replace(/["\n]/g, "").slice(0, MAX_NICKNAME_LENGTH),
     );
-    setCopyState("ready");
-
-    const toneIndex = sectionList.findIndex(
-      ({ name }) => name === TONE_SECTION,
-    );
-    if (activeIndex !== toneIndex) jumpToSection(toneIndex);
+    setChange({ target: "nickname", index, count: change.count + 1 });
+    if (activeIndex !== index) jumpToSection(index);
+    else showSection(index);
   }
 
-  async function handleCopyClick() {
-    try {
-      await navigator.clipboard.writeText(copyText);
-      setCopyState("copied");
-      setTimeout(() => setCopyState("ready"), COPIED_MS);
-    } catch {
-      // 브라우저가 복사를 막았거나 지원하지 않을 때
-      setCopyState("failed");
-    }
+  function handleRollClick(name) {
+    const index = sectionList.findIndex((section) => section.name === name);
+    editor.roll(name);
+    setChange({ target: name, index, count: change.count + 1 });
+    showSection(index);
+  }
+
+  function handleUndoClick(name) {
+    editor.undo(name);
+    copy.resetCopy();
+  }
+
+  function handleDraftChange(draft) {
+    editor.changeDraft(draft);
+    copy.resetCopy();
+  }
+
+  // 예시까지 다 보면 복사를 안내하고, 그다음에는 처음으로 돌아갑니다.
+  function handleNextClick() {
+    if (isEnd) jumpToSection(0);
+    else if (activeIndex === sectionList.length - 1) setIsLastStep(true);
+    else jumpToSection(activeIndex + 1);
   }
 
   return (
     <main className="item page-width">
-      <nav className="item__path" aria-label="현재 위치">
-        <Link to="/items" className="item__back" aria-label={detailText.back}>
-          <svg
-            width="24"
-            height="24"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="2.25"
-            strokeLinecap="round"
-            strokeLinejoin="round"
-            aria-hidden="true"
-          >
-            <path d="M20 12H4.5" />
-            <path d="M11 5.5 4.5 12l6.5 6.5" />
-          </svg>
-        </Link>
-        <Link to="/items">{detailText.list}</Link>
-        <span aria-hidden="true">›</span>
-        <b>{item.name}</b>
-      </nav>
-
+      <ItemPath name={item.name} />
       <h1 className="item__name">{item.name}</h1>
       <p className="item__headline">{item.headline}</p>
 
@@ -122,7 +118,17 @@ export default function ItemDetail({ item }) {
           item={item}
           callName={callName}
           nickname={nickname}
-          activeSection={sectionList[activeIndex]}
+          change={change}
+          voice={voices[item.id][getVoiceName()]}
+          label={
+            isEnd
+              ? detailText.lastStep
+              : `${activeIndex + 1}/${sectionList.length} ${activeSection.title}`
+          }
+          isEnd={isEnd}
+          copyLabel={isEnd && !copy.hasCopied ? getCopyLabel() : ""}
+          onCopyClick={() => copy.copy(text)}
+          onNextClick={handleNextClick}
           onNicknameChange={handleNicknameChange}
         />
 
@@ -131,26 +137,37 @@ export default function ItemDetail({ item }) {
             sectionList={sectionList}
             activeIndex={activeIndex}
             language={language}
+            change={change}
+            editor={editor}
             fileBodyRef={fileBodyRef}
-            onTabClick={(index) => jumpToSection(index)}
+            onTabClick={jumpToSection}
             onLanguageChange={handleLanguageChange}
-            onScroll={handleFileScroll}
+            onScroll={handleScroll}
+            onRollClick={handleRollClick}
+            onUndoClick={handleUndoClick}
+            onDraftChange={handleDraftChange}
           />
-
-          <p className="item__legend">{detailText.nicknameLegend}</p>
+          <p className="item__legend">{detailText.legend}</p>
           <button
             type="button"
             className="primary-button item__copy"
-            onClick={handleCopyClick}
+            onClick={() => copy.copy(text)}
           >
-            {copyState === "copied" ? detailText.copied : copyLabel}
+            {getCopyLabel()}
           </button>
-          <p className="item__copy-message" aria-live="polite">
-            {COPY_MESSAGE[copyState] ??
-              `${detailText.copyReady} · ${copyText.length}자`}
+          <p className="item__copy-message">
+            {detailText.copyReady} · {text.length}자
           </p>
         </div>
       </div>
+
+      {copy.isDialogOpen && (
+        <CopyDialog
+          text={text}
+          onCopy={copy.showCopied}
+          onClose={copy.closeDialog}
+        />
+      )}
     </main>
   );
 }

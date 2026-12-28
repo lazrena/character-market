@@ -1,15 +1,22 @@
 // Agent-file.jsx
+import AgentSection from "./Agent-section";
 import { agentFileText, languageList } from "../data/detail";
 import "../styles/agent-file.css";
+import "../styles/highlight.css";
 
 export default function AgentFile({
   sectionList,
   activeIndex,
   language,
+  change,
+  editor,
   fileBodyRef,
   onTabClick,
   onLanguageChange,
   onScroll,
+  onRollClick,
+  onUndoClick,
+  onDraftChange,
 }) {
   return (
     <div className="agent-file">
@@ -62,30 +69,22 @@ export default function AgentFile({
         role="region"
         aria-label={agentFileText.contentLabel}
       >
-        {sectionList.map(({ name, title, lineList }, index) => (
-          <section
-            key={name}
-            className={
-              index === activeIndex
-                ? "agent-file__section agent-file__section--active"
-                : "agent-file__section"
-            }
-            lang={language}
-          >
-            <h2 className="agent-file__title">{title}</h2>
-            {lineList.map(({ number, text, hasNickname }) => (
-              <p
-                key={number}
-                className={
-                  hasNickname
-                    ? "agent-file__line agent-file__line--nickname"
-                    : "agent-file__line"
-                }
-              >
-                {text}
-              </p>
-            ))}
-          </section>
+        {sectionList.map((section, index) => (
+          <AgentSection
+            key={section.name}
+            section={section}
+            language={language}
+            isActive={index === activeIndex}
+            isEditing={section.name === editor.editingName}
+            draft={editor.draft}
+            change={change}
+            onEditClick={() => editor.openEditor(section.name)}
+            onRollClick={() => onRollClick(section.name)}
+            onUndoClick={() => onUndoClick(section.name)}
+            onDraftChange={onDraftChange}
+            onSaveClick={editor.saveEditor}
+            onCancelClick={editor.closeEditor}
+          />
         ))}
       </div>
     </div>
