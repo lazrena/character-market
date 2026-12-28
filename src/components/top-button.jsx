@@ -1,5 +1,5 @@
 // top-button.jsx
-import "./top-button.css";
+import "../styles/top-button.css";
 
 function handleTopClick() {
   window.scrollTo(0, 0);

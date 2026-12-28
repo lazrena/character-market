@@ -1,7 +1,7 @@
 // home-page.jsx
-import "./home-page.css";
-import Landscape from "../components/landscape";
-import TopButton from "../components/top-button";
+import "../styles/home-page.css";
+import Landscape from "../components/Landscape";
+import TopButton from "../components/Top-button";
 
 const SECTION_LIST = [
   { id: "characters", label: "추천 캐릭터" },
