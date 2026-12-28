@@ -1,0 +1,74 @@
+/* steps-section.css */
+
+.steps-section {
+    margin-top: 80px;
+    scroll-margin-top: 104px;
+}
+
+.steps-section__title {
+    font-size: var(--font-h2);
+    line-height: 1.3;
+}
+
+.steps-section__introduction {
+    margin-top: var(--space-2);
+    font-size: var(--font-lead);
+    font-weight: 500;
+}
+
+.steps-section__list {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--gap-card-main);
+    margin: 28px 0 0;
+    padding: 0;
+    list-style: none;
+}
+
+.steps-section__item {
+    position: relative;
+}
+
+/* 번호와 번호 사이를 잇는 점선 */
+.steps-section__item:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    top: 20px;
+    right: -4px;
+    left: 60px;
+    border-top: 4px dotted var(--color-main);
+    opacity: 0.3;
+}
+
+.steps-section__number {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: var(--radius-button);
+    background: var(--color-main);
+    color: var(--color-panel);
+    font-size: var(--font-medium);
+    font-weight: 700;
+}
+
+.steps-section__name {
+    margin: 14px 0 2px;
+    font-size: var(--font-name);
+}
+
+.steps-section__description {
+    color: var(--color-muted);
+}
+
+@media (max-width: 760px) {
+    .steps-section__list {
+        grid-template-columns: minmax(0, 1fr);
+        gap: var(--space-5);
+    }
+
+    .steps-section__item::after {
+        display: none;
+    }
+}

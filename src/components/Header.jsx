@@ -5,8 +5,8 @@ import logoImage from "../assets/images/secretary-oh.png";
 import "../styles/header.css";
 
 const SECTION_MENU_LIST = [
-  { id: "characters", label: "추천 캐릭터" },
   { id: "steps", label: "사용 방법" },
+  { id: "characters", label: "추천 캐릭터" },
   { id: "compare", label: "대답 비교" },
   { id: "guide", label: "agent.md란?" },
   { id: "faq", label: "자주 묻는 질문" },

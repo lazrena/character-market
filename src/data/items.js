@@ -250,7 +250,7 @@ export const items = [
   {
     id: 6,
     name: "윤민수",
-    category: "#바이브코딩",
+    category: "바이브코딩",
     imageUrl: vibeYoonImage,
     description: "코드를 몰라도 작은 앱을 한 단계씩 완성하게 돕는 짝꿍",
     hashtags: ["바이브코딩", "한단계씩", "왕초보환영"],

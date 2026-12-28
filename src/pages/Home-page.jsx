@@ -1,28 +1,33 @@
 // Home-page.jsx
+import { Link } from "react-router-dom";
+import CompareSection from "../components/Compare-section.jsx";
+import FaqSection from "../components/Faq-section.jsx";
+import GuideSection from "../components/Guide-section.jsx";
+import HeroSlider from "../components/Hero-slider.jsx";
+import Landscape from "../components/Landscape.jsx";
+import RecommendSection from "../components/Recommend-section.jsx";
+import StepsSection from "../components/Steps-section.jsx";
+import TopButton from "../components/Top-button.jsx";
 import "../styles/home-page.css";
-import Landscape from "../components/Landscape";
-import TopButton from "../components/Top-button";
 
-const SECTION_LIST = [
-  { id: "characters", label: "추천 캐릭터" },
-  { id: "steps", label: "사용 방법" },
-  { id: "compare", label: "대답 비교" },
-  { id: "guide", label: "agent.md란?" },
-  { id: "faq", label: "자주 묻는 질문" },
-];
-
+// 메인 페이지 (구역 순서는 Header의 메뉴 순서와 같게 유지)
 export default function HomePage() {
   return (
     <main className="home-page">
-      <section className="home-page__first page-width">
-        <h1>메인 첫 화면</h1>
-      </section>
+      <HeroSlider />
 
-      {SECTION_LIST.map(({ id, label }) => (
-        <section key={id} id={id} className="home-page__section page-width">
-          <h2>{label}</h2>
-        </section>
-      ))}
+      <div className="home-page__start">
+        <p className="home-page__start-text">가입 없이 · 무료 · 복사 한 번</p>
+        <Link to="/items" className="primary-button">
+          에이전트 고르러 가기 →
+        </Link>
+      </div>
+
+      <StepsSection />
+      <RecommendSection />
+      <CompareSection />
+      <GuideSection />
+      <FaqSection />
 
       <Landscape />
       <TopButton />
