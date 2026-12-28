@@ -1,0 +1,98 @@
+/* item-card.css */
+
+.item-card {
+    padding: var(--space-3);
+    border: 1px solid var(--color-line);
+    border-radius: var(--radius-card);
+    background: var(--color-panel);
+}
+
+.item-card__picture {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    height: 300px;
+    padding-bottom: 28px;
+    border-radius: var(--radius-button);
+}
+
+.item-card__picture--1 {
+    background: var(--color-character-1);
+}
+
+.item-card__picture--2 {
+    background: var(--color-character-2);
+}
+
+.item-card__picture--3 {
+    background: var(--color-character-3);
+}
+
+.item-card__picture--4 {
+    background: var(--color-character-4);
+}
+
+.item-card__picture--5 {
+    background: var(--color-character-5);
+}
+
+.item-card__picture--6 {
+    background: var(--color-character-6);
+}
+
+.item-card__picture--7 {
+    background: var(--color-character-7);
+}
+
+/* 칸마다 글 길이가 달라도 아래 입력칸이 움직이지 않게 높이를 정해 둡니다. */
+.item-card__bubble {
+    min-height: 104px;
+    margin-top: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-button);
+    background: var(--color-surface);
+}
+
+.item-card__guide {
+    font-size: var(--font-large);
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.item-card__sub-guide {
+    margin-top: 2px;
+    color: var(--color-muted);
+    font-size: var(--font-label);
+}
+
+.item-card__nickname {
+    padding: var(--space-4) var(--space-1) var(--space-1);
+}
+
+.item-card__label {
+    font-weight: 700;
+}
+
+.item-card__input {
+    width: 100%;
+    min-height: 48px;
+    margin-top: var(--space-2);
+    padding: 0 var(--space-3);
+    border: 1px solid var(--color-muted);
+    border-radius: var(--radius-button);
+    background: var(--color-panel);
+    color: var(--color-text);
+    font-size: var(--font-body);
+    font-weight: 700;
+}
+
+@media (max-width: 760px) {
+    .item-card__picture {
+        height: 200px;
+        padding-bottom: 0;
+    }
+
+    .item-card__bubble {
+        min-height: 0;
+    }
+}

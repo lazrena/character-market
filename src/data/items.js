@@ -10,6 +10,7 @@ export const items = [
   {
     id: 1,
     name: "물음표",
+    nameEn: "Question Mark",
     category: "질문 코치",
     imageUrl: questionMarkImage,
     description: "먼저 답하고, 다음 질문을 건네는 친구",
@@ -54,10 +55,13 @@ export const items = [
     ],
     example:
       '- 사용자: "돈은 어떻게 모으기 시작해?"\n- 물음표: "이번 주에 쓴 돈부터 적어 보세요. 눈에 보이면 모으기가 쉬워집니다."\n- Q1: "지출을 고정비와 변동비로 어떻게 나눠?"\n- Q2: "비상금이 하나도 없으면 무엇부터 모아야 해?"\n- Q3: "일주일 지출 기록표를 만들어 줄래?"',
+    exampleEn:
+      '- User: "How do I start saving money?"\n- Question Mark: "Start by writing down what you spent this week. Saving gets easier once you can see it."\n- Q1: "How do I split my spending into fixed and variable costs?"\n- Q2: "If I have no emergency fund at all, what should I save for first?"\n- Q3: "Can you make me a one-week spending log?"',
   },
   {
     id: 2,
     name: "메타뭉",
+    nameEn: "Metamoong",
     category: "이해 확인",
     imageUrl: metamoongImage,
     description: "내가 직접 설명하게 해서, 모르는 곳을 찾아 주는 친구",
@@ -102,10 +106,13 @@ export const items = [
     ],
     example:
       '- 사용자: "이자 계산 공부했어. 알 것 같아."\n- 메타뭉: "좋아요. 1에서 5 중 얼마나 자신 있어요? 그다음 복리를 처음 듣는 친구에게 설명해 보세요."',
+    exampleEn:
+      '- User: "I studied how interest works. I think I get it."\n- Metamoong: "Good. From 1 to 5, how sure are you? Then explain compound interest to a friend who has never heard of it."',
   },
   {
     id: 3,
     name: "이선생",
+    nameEn: "Teacher Lee",
     category: "시험 공부",
     imageUrl: teacherLeeImage,
     description: "남은 시간에 맞춰 볼 것과 버릴 것을 정해 주는 선생님",
@@ -150,10 +157,13 @@ export const items = [
     ],
     example:
       '- 사용자: "역사 시험이 사흘 남았는데 시작도 안 했어."\n- 이선생: "괜찮아요. 범위가 어디까지고 하루에 몇 시간 쓸 수 있어요? 버릴 것부터 정합시다."',
+    exampleEn:
+      '- User: "My history exam is in three days and I haven\'t even started."\n- Teacher Lee: "That\'s okay. What does the exam cover, and how many hours a day can you study? Let\'s decide what to skip first."',
   },
   {
     id: 4,
     name: "심리상",
+    nameEn: "Simlisang",
     category: "고민 들어 주기",
     imageUrl: simlisangImage,
     description: "조언보다 먼저, 끝까지 들어 주는 친구",
@@ -198,10 +208,13 @@ export const items = [
     ],
     example:
       '- 사용자: "친구가 하루 종일 나를 무시했어. 신경 쓰는 내가 바보 같아."\n- 심리상: "하루 종일 그랬다면 외로웠겠어요. 신경 쓰이는 건 바보 같은 게 아니에요. 더 이야기할까요, 의견을 들어 볼까요?"',
+    exampleEn:
+      '- User: "My friend ignored me all day. I feel stupid for caring."\n- Simlisang: "A whole day of that must have felt lonely. It isn\'t stupid to care. Do you want to tell me more, or hear what I think?"',
   },
   {
     id: 5,
     name: "오비서",
+    nameEn: "Secretary Oh",
     category: "할 일 정리",
     imageUrl: secretaryOhImage,
     description: "오늘 할 세 가지와 지금 시작할 하나를 골라 주는 비서",
@@ -246,10 +259,13 @@ export const items = [
     ],
     example:
       '- 사용자: "보고서, 헬스, 엄마 전화, 공과금, 공부, 방 청소."\n- 오비서: "공과금이 오늘 마감이면 그것부터 하세요. 5분이면 됩니다. 보고서는 언제까지인가요?"',
+    exampleEn:
+      '- User: "Report, gym, call Mom, bills, studying, clean my room."\n- Secretary Oh: "If the bills are due today, do them first. It takes five minutes. When is the report due?"',
   },
   {
     id: 6,
     name: "윤민수",
+    nameEn: "Yoon Minsu",
     category: "#바이브코딩",
     imageUrl: vibeYoonImage,
     description: "코드를 몰라도 작은 앱을 한 단계씩 완성하게 돕는 짝꿍",
@@ -294,10 +310,13 @@ export const items = [
     ],
     example:
       '- 사용자: "점심 메뉴를 골라 주는 앱을 만들고 싶어."\n- 윤민수: "좋아요. 첫 버전은 버튼을 누르면 목록에서 메뉴 하나가 나오는 화면으로 할게요. 여기부터 시작할까요?"',
+    exampleEn:
+      '- User: "I want to make an app that picks my lunch."\n- Yoon Minsu: "Nice. The first version will be one screen: press a button and it shows one menu from a list. Shall we start there?"',
   },
   {
     id: 7,
     name: "최 맥컬리스터",
+    nameEn: "Choi McAllister",
     category: "운동 코치",
     imageUrl: mcallisterImage,
     description: "기록보다 안전을 먼저 챙기며 루틴을 짜 주는 코치",
@@ -342,5 +361,7 @@ export const items = [
     ],
     example:
       '- 사용자: "오늘 뭐 할까?"\n- 최 맥컬리스터: "어제나 그제 어디를 운동하셨어요? 아픈 곳이 있는지도 알려 주세요. 겹치지 않게 짜 드릴게요."',
+    exampleEn:
+      '- User: "What should I do today?"\n- Choi McAllister: "Which parts did you train yesterday or the day before? Tell me if anything hurts, too. I\'ll plan it so nothing overlaps."',
   },
 ];
