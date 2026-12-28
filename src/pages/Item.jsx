@@ -12,7 +12,7 @@ import {
   fillNickname,
   toDisplay,
   withJosa,
-  buildMarkdown,
+  buildCopyText,
 } from "../utils/item";
 import "../styles/item.css";
 
@@ -62,7 +62,7 @@ export default function Item() {
   }
 
   const callName = nickname.trim() || DEFAULT_NICKNAME;
-  const markdown = buildMarkdown(item, callName);
+  const copyText = buildCopyText(item, callName);
   const show = (text) => toDisplay(fillNickname(text, callName));
 
   const toneIndex = item.sections.findIndex((s) => s.name === TONE_SECTION);
@@ -108,8 +108,10 @@ export default function Item() {
   const barLabel = isCopyFailed
     ? "복사하지 못했어요. 다시 눌러 주세요"
     : copied
-      ? "이제 내 AI의 설정 칸에 붙여넣고 말을 걸어 보세요"
-      : "agent.md 전체가 복사돼요 · 글자 수 " + markdown.length + "자";
+      ? "이제 내 AI 채팅창에 붙여넣어 보세요"
+      : "부탁 문장도 함께 복사돼요. AI 채팅창에 붙여넣기만 하세요 · " +
+        copyText.length +
+        "자";
   const ctaLabel = copied ? "복사됨 ✓" : "agent.md 복사하기";
 
   const pick = (i) => {
@@ -129,7 +131,7 @@ export default function Item() {
   };
   const copy = async () => {
     try {
-      await navigator.clipboard.writeText(markdown);
+      await navigator.clipboard.writeText(copyText);
       setIsCopyFailed(false);
       setCopied(true);
       setTimeout(() => setCopied(false), COPIED_MS);
@@ -184,7 +186,7 @@ export default function Item() {
               <b>1. 복사</b>
             </li>
             <li>
-              <b>2. 붙여넣기</b>
+              <b>2. AI 채팅창에 붙여넣기</b>
             </li>
             <li>
               <b>3. 확인</b>
