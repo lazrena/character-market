@@ -1,6 +1,6 @@
 // Faq-item.jsx
 import { useState } from "react";
-import "../styles/faq-item-css";
+import "../styles/faq-item.css";
 
 export default function FaqItem({ question, answer, isFirst }) {
   const [isOpen, setIsOpen] = useState(isFirst);
