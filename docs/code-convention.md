@@ -82,7 +82,8 @@
 
 | 대상 | 규칙 | 좋은 예 | 나쁜 예 |
 | --- | --- | --- | --- |
-| 파일 | 소문자 + 하이픈(kebab-case) | `character-card.jsx` | `CharacterCard.jsx`, `card1.jsx` |
+| 컴포넌트·화면 파일 | 첫 글자만 대문자 + 하이픈 | `Character-card.jsx` | `CharacterCard.jsx`, `card1.jsx` |
+| 그 밖의 파일 (CSS, 데이터, 함수) | 소문자 + 하이픈(kebab-case) | `character-card.css`, `use-copy.js` | `useCopy.js` |
 | 컴포넌트 | 대문자로 시작(PascalCase) | `CharacterCard` | `characterCard`, `Card1` |
 | 변수 | 소문자로 시작(camelCase), 명사 | `characterList`, `nickname` | `data`, `arr`, `a`, `temp` |
 | 함수 | 소문자로 시작, 동사로 시작 | `findItem`, `copyAgentMarkdown` | `item`, `copy1` |
@@ -127,9 +128,12 @@ function CopyButton({ onCopy }) {
 
 ```
 src/
-├─ components/    # 여러 화면에서 쓰는 컴포넌트 (header.jsx, footer.jsx, character-card.jsx, guide-bubble.jsx)
-├─ pages/         # 화면 (home-page.jsx, list-page.jsx, detail-page.jsx)
-├─ data/          # 데이터 (items.js)
+├─ components/    # 화면을 이루는 컴포넌트 (Header.jsx, Character-card.jsx, Item-detail.jsx 등)
+├─ pages/         # 화면 (Home-page.jsx, List.jsx, Item.jsx)
+├─ styles/        # 컴포넌트와 화면별 CSS (character-card.css 등)
+├─ data/          # 데이터와 화면 글 (items.js, voices.js, detail.js, per-words.js)
+├─ hooks/         # 상태를 다루는 함수 (use-copy.js 등)
+├─ utils/         # 계산하는 함수 (agent-file.js 등)
 ├─ assets/
 │  └─ images/     # 화면에 쓰는 이미지 (캐릭터, 메인 슬라이드)
 ├─ App.jsx        # 주소 연결표 (Routes)
@@ -143,8 +147,9 @@ src/
 
 - 화면에 쓰는 이미지는 모두 **`src/assets/images/`** 에 둡니다. 쓸 때는 파일 맨 위에서 `import`로 불러옵니다. `"/src/assets/..."`처럼 글자로 적으면 배포한 뒤에 이미지가 안 나옵니다.
 - **컴포넌트 1개 = 파일 1개**입니다. 파일 이름과 컴포넌트 이름을 맞춥니다.
-  - `character-card.jsx` 안에는 `CharacterCard`가 있습니다.
-- 컴포넌트의 CSS는 같은 이름으로 옆에 둡니다. `character-card.jsx` 옆에 `character-card.css`
+  - `Character-card.jsx` 안에는 `CharacterCard`가 있습니다.
+- 컴포넌트의 CSS는 `src/styles/`에 같은 이름으로 둡니다. `Character-card.jsx`는 `character-card.css`
+- 파일 이름의 대소문자는 `import`에 적은 것과 똑같아야 합니다. 다르면 윈도우에서는 되고 Vercel에서는 배포가 실패합니다.
 - 아래 공통 파일은 담당자만 고칩니다. 바꿀 것이 있으면 담당자에게 말합니다.
 
 | 파일 | 담당 |
@@ -169,7 +174,7 @@ src/
 
 ```jsx
 import { Link } from "react-router-dom";
-import "./character-card.css";
+import "../styles/character-card.css";
 
 export default function CharacterCard({ id, name, imageUrl, description }) {
   return (
@@ -311,7 +316,7 @@ export default function DetailPage() {
 ```
 
 ```css
-/* src/components/character-card.css */
+/* src/styles/character-card.css */
 .character-card {
   border-radius: var(--radius-card);
   color: var(--color-text);
