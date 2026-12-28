@@ -1,22 +1,9 @@
 // Hero-slide-agents.jsx
-import agentBeforeImage from "../assets/images/agent-before.png";
-import agentAfterImage from "../assets/images/agent-after.png";
+import { heroAgentList } from "../data/home";
 
-const AGENT_BEFORE = {
-  label: "agent.md 바꾸기 전",
-  line: "엄마, 그걸 왜 나한테 묻누?\n어쩔티비~ 저쩔냉장고~",
-  imageUrl: agentBeforeImage,
-  imageAlt: "눈이 빙글빙글 도는 정신없는 에이전트",
-};
+function HeroAgent({ agent }) {
+  const { position, label, line, imageUrl, imageAlt } = agent;
 
-const AGENT_AFTER = {
-  label: "agent.md 바꾼 뒤",
-  line: "대장, 금요일 자정까지예요.\n오늘은 목차부터 잡아 둘까요?",
-  imageUrl: agentAfterImage,
-  imageAlt: "안경과 넥타이를 한 똑똑한 에이전트",
-};
-
-function renderAgent({ label, line, imageUrl, imageAlt }, position) {
   return (
     <figure className={`hero-slider__agent hero-slider__agent--${position}`}>
       <figcaption className="hero-slider__balloon">
@@ -36,6 +23,8 @@ function renderAgent({ label, line, imageUrl, imageAlt }, position) {
 
 // 1장: agent.md를 바꾸기 전과 바꾼 뒤
 export default function HeroSlideAgents() {
+  const [agentBefore, agentAfter] = heroAgentList;
+
   return (
     <>
       <h1 className="hero-slider__title">
@@ -44,7 +33,7 @@ export default function HeroSlideAgents() {
         </span>
       </h1>
 
-      {renderAgent(AGENT_BEFORE, "before")}
+      <HeroAgent agent={agentBefore} />
 
       <div className="hero-slider__question">
         <p className="hero-slider__question-text">나: 과제 언제까지야?</p>
@@ -67,7 +56,7 @@ export default function HeroSlideAgents() {
         </svg>
       </div>
 
-      {renderAgent(AGENT_AFTER, "after")}
+      <HeroAgent agent={agentAfter} />
     </>
   );
 }

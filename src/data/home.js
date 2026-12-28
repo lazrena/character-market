@@ -1,5 +1,25 @@
 // 메인 화면 구역에 쓰는 글과 목록
 // 캐릭터 데이터는 items.js에 있습니다.
+import agentAfterImage from "../assets/images/agent-after.png";
+import agentBeforeImage from "../assets/images/agent-before.png";
+
+/* 슬라이드 1장의 두 에이전트 (Hero-slide-agents.jsx) */
+export const heroAgentList = [
+  {
+    position: "before",
+    label: "agent.md 바꾸기 전",
+    line: "엄마, 그걸 왜 나한테 묻누?\n어쩔티비~ 저쩔냉장고~",
+    imageUrl: agentBeforeImage,
+    imageAlt: "눈이 빙글빙글 도는 정신없는 에이전트",
+  },
+  {
+    position: "after",
+    label: "agent.md 바꾼 뒤",
+    line: "대장, 금요일 자정까지예요.\n오늘은 목차부터 잡아 둘까요?",
+    imageUrl: agentAfterImage,
+    imageAlt: "안경과 넥타이를 한 똑똑한 에이전트",
+  },
+];
 
 /* 세 단계 (Steps-section.jsx) */
 export const stepsText = {
