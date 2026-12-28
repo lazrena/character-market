@@ -2,7 +2,7 @@
 import HeroSlider from "../components/Hero-slider.jsx";
 import secretaryOhImage from "../assets/images/secretary-oh.png";
 import { Link } from "react-router-dom";
-import CharacterCard from "../components/character-card.jsx";
+import CharacterCard from "../components/Character-card.jsx";
 import { items } from "../data/items.js";
 import "../styles/home-page.css";
 import Landscape from "../components/Landscape";

@@ -1,6 +1,6 @@
 // List.jsx: 캐릭터 목록 화면 (/items)
 import { Link } from "react-router-dom";
-import CharacterCard from "../components/character-card.jsx";
+import CharacterCard from "../components/Character-card.jsx";
 import Landscape from "../components/Landscape.jsx";
 import { items } from "../data/items.js";
 import "../styles/list.css";
