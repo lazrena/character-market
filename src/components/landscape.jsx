@@ -1,5 +1,5 @@
-import "./landscape.css"
+import "../styles/landscape.css";
 
-export default function Landscape(){
-    return <div className="landscape" aria-hidden = "true"/>
+export default function Landscape() {
+  return <div className="landscape" aria-hidden="true" />;
 }

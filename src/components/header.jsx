@@ -2,7 +2,7 @@
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import logoImage from "../assets/images/secretary-oh.png";
-import "./header.css";
+import "../styles/header.css";
 
 const SECTION_MENU_LIST = [
   { id: "characters", label: "추천 캐릭터" },
