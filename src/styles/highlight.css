@@ -1,0 +1,43 @@
+/* highlight.css */
+
+/* 말풍선과 파일에서 호칭과 주사위로 바뀐 글자를 강조합니다. */
+.highlight {
+    display: inline-block;
+    padding: 0 5px;
+    border-radius: 5px;
+    background: color-mix(in srgb, var(--color-point) 50%, var(--color-panel));
+    box-shadow: inset 0 -3px 0 var(--color-point);
+    color: var(--color-main);
+    font-weight: 700;
+}
+
+/* 먼저 바꾼 곳은 밑줄로만 남깁니다. */
+.highlight--quiet {
+    background: none;
+    box-shadow: inset 0 -2px 0 var(--color-point);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    .highlight--nickname {
+        animation: highlight-nickname 0.45s ease-out;
+    }
+
+    .highlight--rolled {
+        animation: highlight-rolled 0.9s ease-out;
+    }
+}
+
+@keyframes highlight-nickname {
+    0% {
+        background: var(--color-point);
+        transform: scale(1.18);
+    }
+}
+
+@keyframes highlight-rolled {
+    0%,
+    30% {
+        background: var(--color-point);
+        transform: translateX(6px);
+    }
+}
