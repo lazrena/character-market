@@ -1,4 +1,4 @@
-// footer.jsx
+// Footer.jsx
 import { items } from "../data/items.js";
 import "../styles/footer.css";
 

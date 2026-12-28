@@ -1,3 +1,4 @@
+// List.jsx
 import { Link } from "react-router-dom";
 import { items } from "../data/items.js";
 
