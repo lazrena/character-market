@@ -6,9 +6,9 @@
 | 범위 | 화면을 채울 데이터의 모양과 개수 |
 | 범위 밖 | 후보를 만드는 프롬프트 (DOC_06), 레퍼런스 (DOC_07) |
 | 상태 | 검토 중 |
-| 버전 | 1.2 |
+| 버전 | 1.3 |
 | 작성 | 박태희, 한석규 |
-| 코드 위치 | 캐릭터 내용은 `src/data/items.js`, 주사위 데이터(도전)는 `src/data/` |
+| 코드 위치 | 캐릭터 내용 `src/data/items.js`, 말풍선 `voices.js`, 상세의 버튼과 안내 글 `detail.js`, 주사위 낱말 `per-words.js` |
 
 ## 1. 필수: 캐릭터 7명
 
@@ -22,21 +22,25 @@
 | --- | --- | --- | --- |
 | `id` | 숫자 | 데이터를 찾는 번호. 1~7, 겹치지 않음. 화면에는 보이지 않음 | `5` |
 | `name` | 글자 | 이름 | `"오비서"` |
+| `nameEn` | 글자 | 영어 이름 (영어로 복사할 때의 제목) | - |
 | `category` | 글자 | 잘하는 일 (목록·추천 카드, 상세) | `"할 일 정리"` |
 | `imageUrl` | 글자 | `import`로 불러온 이미지. 파일은 `src/assets/images/`에 둔다 | `secretaryOhImage` |
 | `description` | 글자 | 소개 한 줄 (목록 카드) | `"오늘 할 세 가지와 지금 시작할 하나를 골라 주는 비서"` |
 | `hashtags` | 글자 목록 3개 | 칩. `#`은 빼고 적음 | `["오늘세가지", "결론먼저", "정중한말투"]` |
 | `headline` | 글자 | 상세의 큰 제목 | `"할 일이 쌓였을 때 지금 할 하나를 골라 주는 비서"` |
+| `nicknameList` | 글자 목록 4개 | 호칭 카드. 첫 번째가 기본 호칭 | `["대표님", "사장님", "이사님", "회장님"]` |
 | `sections` | 묶음 목록 5개 | 역할·말투·할 일·규칙·금지 순서. 아래 표 | - |
-| `example` | 글자 | agent.md의 `## 예시`. 복사할 때 들어가고, 상세의 전체 보기에서도 보임 | - |
+| `example` | 글자 | agent.md의 `## 예시`. 상세의 마지막 칸이고, 복사할 때도 들어감 | - |
+| `exampleEn` | 글자 | 예시의 영어 글 | - |
 
 `sections` 한 칸의 모양
 
 | 항목 | 설명 |
 | --- | --- |
 | `name` | `"역할"` `"말투"` `"할 일"` `"규칙"` `"금지"` |
-| `text` | 그 칸의 글. 호칭 자리는 `{호칭}`으로 적는다 |
-| `guide` | 말풍선 글 |
+| `ko` | 그 칸의 한국어 글. 호칭 자리는 `{호칭}`으로 적는다 |
+| `en` | 그 칸의 영어 글. 호칭 자리는 똑같이 `{호칭}`으로 적는다 |
+| `guide`, `subGuide` | 예전 말풍선 글. 지금은 쓰지 않고 `voices.js`를 쓴다 |
 
 ```js
 // src/data/items.js
@@ -46,17 +50,20 @@ export const items = [
   {
     id: 5,
     name: "오비서",
+    nameEn: "...",
     category: "할 일 정리",
     imageUrl: secretaryOhImage,
     description: "오늘 할 세 가지와 지금 시작할 하나를 골라 주는 비서",
     hashtags: ["오늘세가지", "결론먼저", "정중한말투"],
     headline: "할 일이 쌓였을 때 지금 할 하나를 골라 주는 비서",
+    nicknameList: ["대표님", "사장님", "이사님", "회장님"],
     sections: [
-      { name: "역할", text: "...", guide: "..." },
-      { name: "말투", text: '- 사용자 호칭: "{호칭}"\n...', guide: "..." },
+      { name: "역할", ko: "...", en: "..." },
+      { name: "말투", ko: '- 사용자 호칭: "{호칭}"\n...', en: "..." },
       // 할 일, 규칙, 금지
     ],
     example: "...",
+    exampleEn: "...",
   },
   // ... 모두 7명
 ];
@@ -76,9 +83,9 @@ const item = items.find((item) => item.id === Number(id));
 | --- | --- | --- |
 | 이름, 잘하는 일 | 목록 카드, 상세 위쪽 | `md/site-content.md` |
 | 소개 한 줄, 칩 3개 | 목록 카드, 상세 위쪽 | `md/site-content.md` |
-| 이미지 | 목록 카드, 상세 위쪽과 말풍선 아래 | `src/assets/images/` 폴더 (준비 중) |
-| agent.md 5칸 | 상세 가운데 | `md/*-ko.md` |
-| 말풍선 설명 5개 | 상세 오른쪽 | `md/site-content.md` |
+| 이미지 | 목록 카드, 상세 말풍선 아래 | `src/assets/images/` 폴더 |
+| agent.md 5칸 | 상세 오른쪽 | `md/*-ko.md`. 배포한 글은 `items.js`가 기준 |
+| 말풍선 설명 | 상세 왼쪽 | `src/data/voices.js`에 바로 적음 |
 
 | 번호 | 이름 | 잘하는 일 | 파일 |
 | --- | --- | --- | --- |
@@ -92,15 +99,44 @@ const item = items.find((item) => item.id === Number(id));
 
 ## 2. 필수: 상품 카드에 넘기는 값
 
-`CharacterCard`에 `id`(상세 링크용), `imageUrl`, `category`(잘하는 일), `name`, `description`(소개 한 줄), `hashtags`(칩 3개)를 넘긴다.
+`CharacterCard`에 `id`(상세 링크용), `imageUrl`, `name`, `category`(잘하는 일), `description`(소개 한 줄), `hashtags`(칩 3개)를 넘긴다.
 
-카드 컴포넌트는 하나만 만든다. 메인에서는 그림이 위, 글이 아래이고, 목록에서는 그림이 왼쪽, 글이 오른쪽이다. 목록 쪽 CSS에서 배치만 바꾼다.
+카드 컴포넌트는 하나만 만든다. 메인과 목록 모두 그림이 위, 글이 아래다. 한 줄에 메인은 3장, 목록은 4장이다.
+
+## 3. 상세 화면 데이터
+
+### `voices.js` 말풍선
+
+캐릭터의 `id` 아래에 말풍선 10개가 있다. 하나는 `{ title, description }` 모양이다.
+
+| 이름 | 언제 나오나 |
+| --- | --- |
+| `역할` `말투` `할 일` `규칙` `금지` `예시` | 그 칸을 읽을 때 |
+| `last` | 예시까지 다 본 뒤 |
+| `copied` | 복사한 뒤 |
+| `failed`, `failedAgain` | 복사가 한 번, 두 번 막혔을 때 |
+
+### `per-words.js` 주사위 낱말
+
+| 이름 | 개수 | 모양 | 들어가는 칸 |
+| --- | --- | --- | --- |
+| `LAST_NAMES` | 100 | 글자 | 역할의 이름 (성) |
+| `FIRST_NAMES` | 300 | 등급별 글자 목록 | 역할의 이름 |
+| `NAME_GRADES` | 5 | `{ id, label, rate, group }` | 이름을 뽑는 확률 |
+| `PERSONALITIES` | 100 | `{ label, line }` | 말투의 성격 |
+| `TONES` | 100 | `{ label, line }` | 말투의 말투 |
+
+이름은 등급을 먼저 뽑고(SS 1%, S 4%, A 15%, B 30%, 얼탱이 50%) 그 등급의 이름을 고른 다음 성을 앞에 붙인다. 등급은 화면에 보여 주지 않는다. 성격과 말투는 100개 중에 하나씩 똑같은 확률로 뽑는다.
+
+### `detail.js` 버튼과 안내 글
+
+모든 캐릭터가 함께 쓰는 상세 화면의 버튼, 안내, 언어 이름을 둔다.
 
 ---
 
-# 아래는 도전 (필수가 끝난 뒤에 본다)
+# 아래 4 ~ 7은 예전 계획이다 (지금 코드와 다름)
 
-주사위를 만들 때 쓰는 데이터다. 초안은 `docs/data-draft/`에 있다.
+주사위를 처음 계획할 때 쓴 내용이다. 지금 코드는 3번을 따른다. 초안은 `docs/data-draft/`에 있다.
 
 ## 4. Trait (`traits.js`, 성격)
 
@@ -163,21 +199,26 @@ const item = items.find((item) => item.id === Number(id));
 
 레어 이름은 성을 붙이지 않고 통째로 나온다.
 
-## 8. 메인 화면 내용 (필수, `HomePage`에 직접 적기)
+---
+
+## 8. 메인 화면 내용 (필수)
+
+`heroAgentList`는 `Hero-slide-agents.jsx`에, 나머지는 `Home-page.jsx`에 적혀 있다.
 
 | 이름 | 모양 | 채우는 법 |
 | --- | --- | --- |
-| heroAgentList | `{ id, imageUrl, imageAlt, line }[]` | 이상한 에이전트, 똑똑한 에이전트 2개. 문구는 SCR_MAIN |
-| compareExample | `{ question, basicAnswer, characterId, characterAnswer }` | 실제 AI에 넣어 받은 대답. 캐릭터는 오비서(`characterId: 5`) |
+| heroAgentList | `{ id, imageUrl, imageAlt, label, line }[]` | 이상한 에이전트, 똑똑한 에이전트 2개. 문구는 SCR_MAIN |
+| stepList | `{ id, title, description }[]` | SCR_MAIN의 세 단계 표 |
+| compareExample | `{ question, basicAnswer, characterAnswer }` | 예시 대답. 캐릭터는 오비서 |
+| guideRowList | `{ id, name, meaning, missing }[]` | SCR_MAIN의 5칸 표 |
 | faqList | `{ id, question, answer }[]` | SCR_MAIN의 Q&A 표 |
 
 ## 9. 넣기 전 확인
 
 1. 한국어와 영어의 줄 수가 같은가
-2. `{호칭}`이 대사마다 한 번 있고 바로 뒤가 쉼표인가
+2. 말투 칸의 `사용자 호칭` 줄에 `{호칭}`이 있는가
 3. id가 겹치지 않는가
-4. weight가 mood와 맞는가
-5. 사람이 소리 내어 읽어 보고 어색한 것을 뺐는가
+4. 사람이 소리 내어 읽어 보고 어색한 것을 뺐는가
 
 ## 개정
 
@@ -195,3 +236,4 @@ const item = items.find((item) => item.id === Number(id));
 | 1.0 | 2026-12-23 | 1, 2, 8 | 캐릭터 내용을 `items.js` 한 곳에 적기로 하고 항목 이름을 정함 |
 | 1.1 | 2026-12-23 | 1, 2, 8 | 확정 와이어프레임을 반영. 카드에 잘하는 일을 넘기고, 예시는 전체 보기에서 보이고, 비교 대답은 도전으로 |
 | 1.2 | 2026-12-23 | 8 | 비교 대답을 필수로 되돌림 |
+| 1.3 | 2026-12-28 | 1, 2, 3, 8 | 배포한 코드에 맞춤. 영어 글과 호칭 카드 항목을 넣고, 말풍선과 주사위 낱말 파일을 3번에 새로 적음 |
