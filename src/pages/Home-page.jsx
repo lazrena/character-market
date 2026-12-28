@@ -9,6 +9,7 @@ import Landscape from "../components/Landscape";
 import TopButton from "../components/Top-button";
 import FaqItem from "../components/Faq-item.jsx";
 import teacherLeeImage from "../assets/images/teacher-lee.png";
+import questionMarkImage from "../assets/images/question-mark.png";
 
 const stepList = [
   {
@@ -146,11 +147,41 @@ export default function HomePage() {
         <h2 className="home-page__heading">세 단계로 내 AI에 적용하기</h2>
         <ol className="home-page__steps">
           {stepList.map(({ id, title, description }) => (
-            <li key={id}>
-              <span className="home-page__step-number" aria-hidden="true">
-                {id}
-              </span>
-              <h3 className="home-page__step-title">{title}</h3>
+            <li key={id} className="home-page__step">
+              <div className="home-page__step-picture" aria-hidden="true">
+                {id === 1 &&
+                  items
+                    .slice(0, 4)
+                    .map((item) => (
+                      <img
+                        key={item.id}
+                        className="pixel-image"
+                        src={item.imageUrl}
+                        alt=""
+                        width="64"
+                        height="68"
+                      />
+                    ))}
+                {id === 2 && (
+                  <div className="home-page__step-file">
+                    <b>agent.md</b>
+                    <span>1. 역할</span>
+                    <span>2. 말투</span>
+                    <span>3. 할 일</span>
+                  </div>
+                )}
+                {id === 3 && (
+                  <>
+                    <kbd>Ctrl</kbd>+<kbd>V</kbd>
+                  </>
+                )}
+              </div>
+              <div className="home-page__step-heading">
+                <span className="home-page__step-number" aria-hidden="true">
+                  {id}
+                </span>
+                <h3 className="home-page__step-title">{title}</h3>
+              </div>
               <p className="home-page__muted">{description}</p>
             </li>
           ))}
@@ -188,7 +219,7 @@ export default function HomePage() {
           </div>
         </div>
         <p className="home-page__compare-note">
-          예시 문구예요. 두 대답 모두 실제 AI에 넣어 받은 대답으로 바꿔요.
+          이해를 돕기 위해 쓴 예시 대답이에요.
         </p>
       </section>
 
@@ -241,7 +272,16 @@ export default function HomePage() {
         id="faq"
         className="home-page__section home-page__section--side page-width"
       >
-        <h2 className="home-page__heading">자주 묻는 질문</h2>
+        <div>
+          <h2 className="home-page__heading">자주 묻는 질문</h2>
+          <img
+            className="home-page__guide-image pixel-image"
+            src={questionMarkImage}
+            alt=""
+            width="180"
+            height="190"
+          />
+        </div>
         <div className="home-page__faq">
           {faqList.map(({ id, question, answer }) => (
             <FaqItem
@@ -253,9 +293,29 @@ export default function HomePage() {
           ))}
         </div>
       </section>
-      <div className="home-page__landscape">
+
+      <section className="home-page__last">
+        <h2 className="home-page__heading">어떤 친구가 필요하세요?</h2>
+        <p className="home-page__last-text">
+          가입 없이 무료로, 복사 한 번이면 끝나요
+        </p>
+        <Link to="/items" className="primary-button">
+          캐릭터 7명 모두 보기 <span aria-hidden="true">→</span>
+        </Link>
+        <div className="home-page__last-cast" aria-hidden="true">
+          {items.map((item) => (
+            <img
+              key={item.id}
+              className="pixel-image"
+              src={item.imageUrl}
+              alt=""
+              width="108"
+              height="114"
+            />
+          ))}
+        </div>
         <Landscape />
-      </div>
+      </section>
 
       <TopButton />
     </main>
