@@ -40,12 +40,6 @@ export const withJosa = (word, withBatchim, withoutBatchim) => {
   return word + (hasBatchim ? withBatchim : withoutBatchim);
 };
 
-// guide 문장을 첫 문장과 나머지로 나눈다
-export const splitGuide = (guide) => {
-  const match = guide.match(/^(.+?[.!?])\s+(.*)$/s);
-  return match ? [match[1], match[2]] : [guide, ""];
-};
-
 // 복사용 agent.md: 모든 칸 + 예시, 호칭 반영
 export const buildMarkdown = (item, callName) => {
   const body = item.sections
