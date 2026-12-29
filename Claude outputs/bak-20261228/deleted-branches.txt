@@ -1,0 +1,16 @@
+feature/park-detail 0eb2ae5
+feature/park-copy-prompt 9eb7e66
+feature/park-detail-text 226bde9
+feature/park-detail-logic 11087f2
+feature/park-detail-card f9dd78c
+feature/park-detail-file f91a42d
+feature/park-detail-split 1e0bb7f
+origin/docs/park-docs-update 49dc97c7ad6c0a165febf3dd4723031d2b175401
+origin/docs/park-readme-screens e8b644c738c7cb0fd9ccc54c69a42cf3b1d3195a
+origin/docs/park-readme 26e9bd2b9d318c84183ef7ecfc6b53e799fa7b72
+origin/aaa0034213-patch-1 ea0ca24fcd64e7443df34c8731038f4b155d17e4
+origin/feature/detail 6e61b09e3cf3aaa394e4060d9db53251a90993c7
+origin/feature/list 68e0da61f1948bd9ff44b4df18fb9b6ae17905ba
+origin/feature/yoo-main 68d1f69d01bd495fc41a066f8049ac6e500d4f75
+origin/feature/yoo-main-improve 7440c9d67cf484181790ac3b049d0dfcbe3036f8
+origin/fix/yoo-card-name cf6f31d224668bdcd53860132895ebe4af6b8acb
