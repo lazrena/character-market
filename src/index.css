@@ -175,7 +175,7 @@ h4 {
     background: var(--color-main);
     color: var(--color-panel);
     font-size: var(--font-large);
-    font-width: 700;
+    font-weight: 700;
     text-decoration: none;
     white-space: nowrap;
 }
