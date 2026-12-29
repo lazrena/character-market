@@ -29,7 +29,7 @@ export default function CharacterCard({
       </div>
 
       <div className="character-card__body">
-        <div className="character-card__titel-row">
+        <div className="character-card__title-row">
           <h2 className="character-card__name">{name}</h2>
           {/* 데이터에 # 이 붙은 항복 화면에서 지우기 */}
           <span className="character-card__category">

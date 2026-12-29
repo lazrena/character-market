@@ -95,6 +95,11 @@ export default function ItemDetail({ item }) {
     copy.resetCopy();
   }
 
+  function handleCancelEdit() {
+    editor.closeEditor();
+    copy.resetCopy();
+  }
+
   function handleDraftChange(draft) {
     editor.changeDraft(draft);
     copy.resetCopy();
@@ -138,7 +143,10 @@ export default function ItemDetail({ item }) {
             activeIndex={activeIndex}
             language={language}
             change={change}
-            editor={editor}
+            editor={{
+              ...editor,
+              closeEditor: handleCancelEdit,
+            }}
             fileBodyRef={fileBodyRef}
             onTabClick={jumpToSection}
             onLanguageChange={handleLanguageChange}

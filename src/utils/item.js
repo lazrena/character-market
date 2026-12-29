@@ -9,7 +9,8 @@ export const ROLE_SECTION = "역할";
 export const TONE_SECTION = "말투";
 export const EXAMPLE_SECTION = "예시";
 
-export const findItem = (id) => items.find((item) => item.id === Number(id));
+export const findItem = (id) =>
+  items.find((item) => String(item.id) === String(id));
 
 // 화면과 복사가 같은 칸을 쓰도록 5칸과 예시를 한 목록으로 만든다
 export const getItemSections = (item) => [

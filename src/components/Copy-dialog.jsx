@@ -17,7 +17,14 @@ export default function CopyDialog({ text, onCopy, onClose }) {
   }, []);
 
   function handleCopy() {
-    // 브라우저가 글을 다 복사한 다음에 창을 닫습니다.
+    const textarea = textareaRef.current;
+
+    const isAllSelected =
+      textarea.selectionStart === 0 &&
+      textarea.selectionEnd === textarea.value.length;
+
+    if (!isAllSelected) return;
+
     setTimeout(onCopy, 0);
   }
 
