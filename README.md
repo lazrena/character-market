@@ -114,7 +114,7 @@ App                              주소와 페이지 연결
 ## 📁 폴더 구조
 
 ```text
-character-market/
+perper-studio-frontend/
 ├── docs/                        기획부터 설계까지의 문서
 ├── src/
 │   ├── assets/images/           캐릭터, 배경, 말풍선 그림
@@ -176,8 +176,8 @@ character-market/
 Node.js 20.19 이상이 필요합니다. (21 버전은 제외, 22 버전은 22.13 이상, 23 버전은 제외)
 
 ```bash
-git clone https://github.com/lazrena/character-market.git
-cd character-market
+git clone https://github.com/lazrena/perper-studio-frontend.git
+cd perper-studio-frontend
 npm install
 npm run dev
 ```
@@ -213,7 +213,7 @@ npm run dev
 
 - **증상:** 리팩터링을 합친 뒤 Vercel 배포가 실패했습니다. 윈도우에서는 빌드가 잘 됐습니다.
 - **원인:** 코드는 `./components/Footer.jsx`를 부르는데 git에는 `footer.jsx`로 올라가 있었습니다. 윈도우는 파일 이름의 대소문자를 구분하지 않지만, Vercel(리눅스)은 구분합니다. 윈도우의 git은 대소문자만 바꾼 것을 알아채지 못해 그대로 지나갔습니다.
-- **해결:** `git mv`로 임시 이름을 한 번 거쳐 파일 7개의 이름을 코드와 똑같이 맞췄습니다. ([PR #24](https://github.com/lazrena/character-market/pull/24))
+- **해결:** `git mv`로 임시 이름을 한 번 거쳐 파일 7개의 이름을 코드와 똑같이 맞췄습니다. ([PR #24](https://github.com/lazrena/perper-studio-frontend/pull/24))
 
 ### 2. 상세 화면에서 새로고침하면 404
 
