@@ -6,6 +6,7 @@ import ScrollManager from "./components/Scroll-manager.jsx";
 import HomePage from "./pages/Home-page.jsx";
 import Item from "./pages/Item";
 import List from "./pages/List.jsx";
+import NotFound from "./pages/Not-Found.jsx";
 
 function App() {
   return (
@@ -17,6 +18,7 @@ function App() {
         <Route path="/" element={<HomePage />} />
         <Route path="/items" element={<List />} />
         <Route path="/items/:id" element={<Item />} />
+        <Route path="*" element={<NotFound />} />
       </Routes>
       <Footer />
     </div>
